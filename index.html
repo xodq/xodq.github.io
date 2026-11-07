@@ -366,6 +366,24 @@ const P=[
   ]
 },
 {
+  id:'zippolaser', title:'zippolaser', tag:'445nm laser in a zippo case',
+  hero:'gif_zippo_light.gif',
+  blurb:'dead zippo case rebuilt around a near 2W blue diode laser, buck constant-current driver and an external 18650 pack. lights a cigarette in about two seconds.',
+  stages:[
+    {n:'stage 01',name:'the build',
+     desc:'The lighter was broken, so the insert came out and the case became a housing. Inside is a <strong>445nm M140 diode pressed into a brass barrel with a glass G-2 collimating lens</strong>, and a momentary illuminated pushbutton through the side. Driver and battery live outside on a short cord, which keeps the heat and bulk out of a case with no room or airflow. About <strong>$33 in parts</strong>, the 2S2P pack salvaged. First driver was an LM317 current source and <strong>it never regulated</strong>: 4.3V diode plus 1.25V reference plus 2V chip dropout needs 7.6V from a pack sitting at 7.4V. Swapped to an <strong>LM2596 CC/CV buck</strong>, set on a six-resistor dummy load, holding 1.4A down to about 6V.',
+     imgs:[
+       {src:'gif_zippo_guts.gif',cap:'the guts in hand: pushbutton, driver board, cord out the base'}
+     ]},
+    {n:'stage 02',name:'in use',
+     desc:'At 1.4A the diode takes about 6W in for about 2W of light, and the brass barrel is the whole heatsink, so it runs <strong>5 second bursts</strong> and cools between them. The diode is A-type, which puts the barrel at positive, so it is <strong>wrapped in Kapton</strong> to keep the zippo shell from going live. OD5+ 445nm eyewear on before power, every time.',
+     imgs:[
+       {src:'gif_zippo_light.gif',cap:'lighting a cigarette'},
+       {src:'gif_zippo_focus.gif',cap:'beam through smoke at full focus'}
+     ]}
+  ]
+},
+{
   id:'smgprototype', title:'smgprototype', tag:'metal + polymer prototype fabrication',
   nonfunctional:1,
   hero:'smg.png',
