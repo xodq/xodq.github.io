@@ -120,6 +120,36 @@ PROJECTS = [
     "imgs": [("m82_exploded.jpg", "exploded view")]},
  ]},
 {
+ "id": "zippolaser", "show": "power electronics debugged down to the headroom maths",
+ "title": "zippolaser", "tag": "445nm laser in a zippo case",
+ "bg": "gif_zippo_light.gif", "hero": "gif_zippo_light.gif",
+ "blurb": "dead zippo case rebuilt around a near 2W blue diode laser, buck "
+          "constant-current driver and an external 18650 pack. lights a cigarette "
+          "in about two seconds.",
+ "stages": [
+   {"n": "01", "name": "the build",
+    "desc": "The lighter was broken, so the insert came out and the case became a "
+            "housing. Inside is a <b>445nm M140 diode pressed into a brass barrel with "
+            "a glass G-2 collimating lens</b> and a momentary illuminated pushbutton "
+            "through the side. Driver and battery live outside on a short cord, which "
+            "keeps the heat and the bulk out of a case with no room or airflow. About "
+            "<b>$33 in parts</b>, the 2S2P pack salvaged. The first driver was an LM317 "
+            "current source and <b>it never regulated</b>: 4.3V diode plus 1.25V "
+            "reference plus 2V chip dropout needs 7.6V from a pack sitting at 7.4V. "
+            "Swapped to an <b>LM2596 CC/CV buck</b>, set on a six-resistor dummy load, "
+            "holding 1.4A down to about 6V.",
+    "imgs": [("gif_zippo_guts.gif",
+              "the guts in hand: pushbutton, driver board, cord out the base")]},
+   {"n": "02", "name": "in use",
+    "desc": "At 1.4A the diode takes about 6W in for about 2W of light, and the brass "
+            "barrel is the whole heatsink, so it runs <b>5 second bursts</b> and cools "
+            "between them. The diode is A-type, which puts the barrel at positive, so it "
+            "is <b>wrapped in Kapton</b> to keep the zippo shell from going live. OD5+ "
+            "445nm eyewear on before power, every time.",
+    "imgs": [("gif_zippo_light.gif", "lighting a cigarette"),
+             ("gif_zippo_focus.gif", "beam through smoke at full focus")]},
+ ]},
+{
  "id": "smgprototype", "show": "steel cut, welded and machined from my own CAD",
  "title": "smgprototype", "tag": "metal + polymer prototype fabrication",
  "bg": "gif_smgframe.gif", "hero": "smg.png", "nonfunctional": True,
