@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xoddx / clusterleg</title>
+<meta name="description" content="tuning, flashing and custom firmware for volkswagen auto group cars, tested on my own 2017 a3. engine, transmission and instrument cluster, through a DIY ESP32 CAN bridge instead of a paid diagnostic app.">
+<link rel="canonical" href="https://xodq.github.io/clusterleg/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xodq.github.io/clusterleg/">
+<meta property="og:title" content="xoddx / clusterleg">
+<meta property="og:description" content="tuning, flashing and custom firmware for volkswagen auto group cars, tested on my own 2017 a3. engine, transmission and instrument cluster, through a DIY ESP32 CAN bridge instead of a paid diagnostic app.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="xoddx / clusterleg">
+<meta name="twitter:description" content="tuning, flashing and custom firmware for volkswagen auto group cars, tested on my own 2017 a3. engine, transmission and instrument cluster, through a DIY ESP32 CAN bridge instead of a paid diagnostic app.">
+<style>
+:root{
+  --bg:#070707; --panel:#0b0b0b; --fg:#d6d6d6; --mute:#7d7d7d;
+  --dim:#4a4a4a; --dimmer:#2b2b2b; --line:#151515;
+  --hot:#5f8f4c; --hot-lo:#2f4a26; --hot-hi:#7cb463;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  line-height:1.7;-webkit-font-smoothing:antialiased;font-size:13px}
+a{color:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#0b0b0b}
+::-webkit-scrollbar-thumb{background:#1e1e1e;border:2px solid #0b0b0b}
+::-webkit-scrollbar-thumb:hover{background:var(--hot-lo)}
+</style>
+<style>
+body{max-width:980px;margin:0 auto;padding:34px 24px 80px}
+.back{font-size:11px;color:var(--dim);text-decoration:none;display:inline-block;margin-bottom:26px}
+.back:hover{color:var(--hot)}
+h1{font-size:clamp(22px,4vw,34px);font-weight:400;letter-spacing:-1px;line-height:1.05}
+.tag{font-size:10px;color:var(--dim);letter-spacing:1.4px;text-transform:uppercase;margin-top:8px}
+.blurb{font-size:12px;color:var(--mute);line-height:1.8;max-width:62ch;margin-top:16px}
+.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.links a{font-size:10px;letter-spacing:.5px;color:var(--dim);text-decoration:none;
+  border:1px solid var(--line);padding:4px 9px;transition:.2s}
+.links a:hover{border-color:var(--hot-lo);color:var(--hot)}
+.flag{margin-top:16px;display:inline-block;font-size:10px;letter-spacing:1.6px;
+  color:#b05a5a;border:1px solid #3a1f1f;background:#140808;padding:5px 10px}
+.stage{margin-top:46px;border-top:1px solid var(--line);padding-top:20px}
+.st-h{display:flex;align-items:baseline;gap:12px}
+.st-n{font-size:10px;color:var(--hot)}
+.st-t{font-size:16px;color:#e4e4e4}
+.st-d{font-size:12px;color:var(--mute);line-height:1.8;max-width:66ch;margin-top:12px}
+.st-d b{color:#cfcfcf;font-weight:400}
+.shots{display:grid;gap:14px;margin-top:20px;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.shot{border:1px solid var(--line);background:#050505}
+.shot img{width:100%;display:block;object-fit:contain;max-height:460px;background:#050505}
+.shot p{font-size:10.5px;color:var(--dimmer);padding:7px 9px;line-height:1.5}
+footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<a class="back" href="../">&larr; xoddx</a>
+<h1>clusterleg</h1>
+<p class="tag">vag tuning, flashing + custom firmware</p>
+<p class="blurb">tuning, flashing and custom firmware for volkswagen auto group cars, tested on my own 2017 a3. engine, transmission and instrument cluster, through a DIY ESP32 CAN bridge instead of a paid diagnostic app.</p>
+<div class="links"><a href="https://github.com/xodq/clusterleg" target=_blank rel=noopener>repo</a><a href="https://github.com/bri3d/VW_Flash" target=_blank rel=noopener>built on VW_Flash</a><a href="https://github.com/bri3d/esp32-isotp-ble-bridge" target=_blank rel=noopener>esp32-isotp-ble-bridge</a></div>
+  <section class="stage">
+    <div class="st-h"><span class="st-n">stage 01</span><span class="st-t">the bridge</span></div>
+    <p class="st-d">A CAN transceiver into an ESP32 into USB-C, in a <b>case I designed and printed</b>, standing in for a paid diagnostic tool. The stock bridge firmware hard-codes four CAN links and drops cluster traffic, so I dumped it, found the <b>two instructions setting an unused link's CAN IDs</b>, retargeted them to the cluster at 0x714/0x77E, and repaired the image checksum and SHA-256 so it still boots. Binary patch, no source rebuild.</p>
+    <div class="shots"><figure class="shot"><img src="../cl_bridge.jpg" alt="" loading="lazy"><p>the bridge, CAN transceiver into ESP32, in a case I designed</p></figure></div>
+  </section>
+  <section class="stage">
+    <div class="st-h"><span class="st-n">stage 02</span><span class="st-t">cluster coding</span></div>
+    <p class="st-d">Writes came back refused with <b>UDS NRC 0x24</b> until I worked out VW's coding login order: workshop code F198, date F199, then the coding. That became a long-coding tool that reads, backs up, changes a byte or bit, verifies by readback and restores stock, plus a read-only odometer check across modules to spot tampering. With it I turned on the <b>Virtual Cockpit S sport layout</b> on my A3, on <b>cluster software 0045</b> where the guides say 0069 or newer.</p>
+    <div class="shots"><figure class="shot"><img src="../cl_deck-cluster.png" alt="" loading="lazy"><p>cluster page, layout write staged as a dry run</p></figure></div>
+  </section>
+  <section class="stage">
+    <div class="st-h"><span class="st-n">stage 03</span><span class="st-t">the deck</span></div>
+    <p class="st-d">A dark tkinter deck wrapping every VW_Flash action plus the cluster tools. <b>Every button builds an editable command line</b>, with a queue, saved playbooks and a real Ctrl+C stop on Windows. Flashing can <b>start from any block or do a single block</b> to recover a hung flash instead of redoing all five. Every write is a dry run until confirmed, coding is backed up first, per-car profiles refuse a mismatched cluster. 32 offline tests against a simulated cluster. The tunes it flashes are my own.</p>
+    <div class="shots"><figure class="shot"><img src="../cl_deck-flash.png" alt="" loading="lazy"><p>resuming a flash at block 4</p></figure><figure class="shot"><img src="../cl_deck-disclaimer.png" alt="" loading="lazy"><p>launch disclaimer and credits</p></figure></div>
+  </section>
+<footer><a class="back" href="../" style="margin:0">&larr; xoddx</a> &nbsp; &copy; xoddx</footer>
+</body>
+</html>

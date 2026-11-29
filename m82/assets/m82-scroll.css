@@ -1,0 +1,16 @@
+/* matches xodq.github.io: #070707 bg, #d6d6d6 fg, #5f8f4c accent, monospace */
+.m82-scroll { position: relative; height: 520vh; background: #070707; }
+.m82-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.m82-video { width: 100%; height: 100%; display: block; object-fit: contain; background: #070707; pointer-events: none; }
+.m82-cap {
+  position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%);
+  max-width: min(90vw, 760px); text-align: center;
+  font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: #d6d6d6; letter-spacing: .02em;
+  padding: 8px 14px; border: 1px solid #1a1a1a; background: rgba(10, 10, 10, .72);
+  transition: opacity .25s ease; opacity: 0;
+}
+.m82-cap::before { content: "> "; color: #5f8f4c; }
+.m82-load { position: absolute; top: 16px; right: 16px; font: 11px ui-monospace, Menlo, monospace; color: #555; transition: opacity .4s; }
+/* portrait phones: the pair only spans the middle ~half of the 16:9 frame (even exploded), so enlarge 1.8x and crop the empty sides */
+@media (max-aspect-ratio: 1/1) { .m82-video { width: 180%; margin-left: -40%; } }
+@media (prefers-reduced-motion: reduce) { .m82-scroll { height: 100vh; } }

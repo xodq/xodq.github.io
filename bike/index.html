@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xoddx / bike</title>
+<meta name="description" content="gas pit bike stripped to the frame, rebuilt electric, then handed to a controller that rides it with nobody on the seat.">
+<link rel="canonical" href="https://xodq.github.io/bike/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xodq.github.io/bike/">
+<meta property="og:title" content="xoddx / bike">
+<meta property="og:description" content="gas pit bike stripped to the frame, rebuilt electric, then handed to a controller that rides it with nobody on the seat.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="xoddx / bike">
+<meta name="twitter:description" content="gas pit bike stripped to the frame, rebuilt electric, then handed to a controller that rides it with nobody on the seat.">
+<style>
+:root{
+  --bg:#070707; --panel:#0b0b0b; --fg:#d6d6d6; --mute:#7d7d7d;
+  --dim:#4a4a4a; --dimmer:#2b2b2b; --line:#151515;
+  --hot:#5f8f4c; --hot-lo:#2f4a26; --hot-hi:#7cb463;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  line-height:1.7;-webkit-font-smoothing:antialiased;font-size:13px}
+a{color:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#0b0b0b}
+::-webkit-scrollbar-thumb{background:#1e1e1e;border:2px solid #0b0b0b}
+::-webkit-scrollbar-thumb:hover{background:var(--hot-lo)}
+</style>
+<style>
+body{max-width:980px;margin:0 auto;padding:34px 24px 80px}
+.back{font-size:11px;color:var(--dim);text-decoration:none;display:inline-block;margin-bottom:26px}
+.back:hover{color:var(--hot)}
+h1{font-size:clamp(22px,4vw,34px);font-weight:400;letter-spacing:-1px;line-height:1.05}
+.tag{font-size:10px;color:var(--dim);letter-spacing:1.4px;text-transform:uppercase;margin-top:8px}
+.blurb{font-size:12px;color:var(--mute);line-height:1.8;max-width:62ch;margin-top:16px}
+.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.links a{font-size:10px;letter-spacing:.5px;color:var(--dim);text-decoration:none;
+  border:1px solid var(--line);padding:4px 9px;transition:.2s}
+.links a:hover{border-color:var(--hot-lo);color:var(--hot)}
+.flag{margin-top:16px;display:inline-block;font-size:10px;letter-spacing:1.6px;
+  color:#b05a5a;border:1px solid #3a1f1f;background:#140808;padding:5px 10px}
+.stage{margin-top:46px;border-top:1px solid var(--line);padding-top:20px}
+.st-h{display:flex;align-items:baseline;gap:12px}
+.st-n{font-size:10px;color:var(--hot)}
+.st-t{font-size:16px;color:#e4e4e4}
+.st-d{font-size:12px;color:var(--mute);line-height:1.8;max-width:66ch;margin-top:12px}
+.st-d b{color:#cfcfcf;font-weight:400}
+.shots{display:grid;gap:14px;margin-top:20px;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.shot{border:1px solid var(--line);background:#050505}
+.shot img{width:100%;display:block;object-fit:contain;max-height:460px;background:#050505}
+.shot p{font-size:10.5px;color:var(--dimmer);padding:7px 9px;line-height:1.5}
+footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<a class="back" href="../">&larr; xoddx</a>
+<h1>bike</h1>
+<p class="tag">electric motorbike + robotics</p>
+<p class="blurb">gas pit bike stripped to the frame, rebuilt electric, then handed to a controller that rides it with nobody on the seat.</p>
+
+  <section class="stage">
+    <div class="st-h"><span class="st-n">stage 01</span><span class="st-t">combustion teardown</span></div>
+    <p class="st-d">Stock gas pit bike, running engine, exhaust and carb all still on it. Everything after this came out of stripping it to the bare frame, pulling the motor, fuel system and exhaust so the cavity could be measured for a pack and the mounts reworked for a mid-drive.</p>
+    <div class="shots"><figure class="shot"><img src="../bikebeforeconversion.jpg" alt="" loading="lazy"><p>stock gas pit bike, before teardown</p></figure></div>
+  </section>
+  <section class="stage">
+    <div class="st-h"><span class="st-n">stage 02</span><span class="st-t">electric conversion</span></div>
+    <p class="st-d">Built the pack by hand. <b>Salvaged 18650 cells, capacity matched, nickel strip spot welded</b> into a series-parallel block sized to the frame cavity. Mid-drive motor onto the reworked mounts, chain to the stock rear sprocket, ESC on the tray. First real load test was a burnout against the wall.</p>
+    <div class="shots"><figure class="shot"><img src="../gif_bikecover.gif" alt="" loading="lazy"><p>finished conversion</p></figure><figure class="shot"><img src="../liionbatteryreconstruction.jpg" alt="" loading="lazy"><p>pack reconstruction, spot welded nickel strip</p></figure><figure class="shot"><img src="../gif_burnout.gif" alt="" loading="lazy"><p>first loaded pull, burnout test</p></figure></div>
+  </section>
+  <section class="stage">
+    <div class="st-h"><span class="st-n">stage 03</span><span class="st-t">robotics implementation</span></div>
+    <p class="st-d">Arduino, IMU and steering servo on the bars so the bike balances itself. The control law is <b>countersteer to a target roll angle, then correct back to vertical on yaw error</b>, which is what a rider does without thinking. The policy was pretrained in a MuJoCo model of the bike with PPO before anything ran on hardware, and there is a failsafe cut on the throttle line.</p>
+    <div class="shots"><figure class="shot"><img src="../gif_bikerobotics.gif" alt="" loading="lazy"><p>self-balancing run in the garage</p></figure><figure class="shot"><img src="../gif_sim.gif" alt="" loading="lazy"><p>MuJoCo sim, PPO training rollout</p></figure></div>
+  </section>
+<footer><a class="back" href="../" style="margin:0">&larr; xoddx</a> &nbsp; &copy; xoddx</footer>
+</body>
+</html>

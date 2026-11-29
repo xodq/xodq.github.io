@@ -1,0 +1,386 @@
+# -*- coding: utf-8 -*-
+"""Generates index.html and every project subpage from data.py.
+Run:  python build.py     (no dependencies)
+"""
+import os, json, io
+import sitedata as data
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+W = lambda p, s: io.open(os.path.join(ROOT, p), 'w', encoding='utf-8', newline='\n').write(s)
+
+CSS_VARS = """
+:root{
+  --bg:#070707; --panel:#0b0b0b; --fg:#d6d6d6; --mute:#7d7d7d;
+  --dim:#4a4a4a; --dimmer:#2b2b2b; --line:#151515;
+  --hot:#5f8f4c; --hot-lo:#2f4a26; --hot-hi:#7cb463;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  line-height:1.7;-webkit-font-smoothing:antialiased;font-size:13px}
+a{color:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#0b0b0b}
+::-webkit-scrollbar-thumb{background:#1e1e1e;border:2px solid #0b0b0b}
+::-webkit-scrollbar-thumb:hover{background:var(--hot-lo)}
+"""
+
+# ---------------------------------------------------------------- home page
+HOME_CSS = CSS_VARS + """
+body{height:100vh;overflow:hidden}
+#bg{position:fixed;inset:0;z-index:0;background:#070707}
+#bg .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .5s ease;filter:grayscale(.45) contrast(1.05)}
+#bg .m.on{opacity:.17}
+#bg::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,transparent,#070707 78%)}
+main{position:relative;z-index:1;height:100vh;display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0}
+
+/* ---- left: project stack ---- */
+.left{display:flex;flex-direction:column;min-height:0;
+  padding:34px 0 20px 34px;border-right:1px solid var(--line)}
+.stack{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  border-top:1px solid var(--line);padding-right:14px}
+.row{display:block;text-decoration:none;border-bottom:1px solid var(--line);
+  position:relative;overflow:hidden;transition:background .25s ease}
+.row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--hot);transform:scaleY(0);transform-origin:top;
+  transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
+.row:hover,.row:focus-visible{background:#0c0e0b;outline:none}
+.row-head{display:flex;align-items:baseline;gap:14px;padding:15px 16px}
+.row-i{font-size:10px;color:var(--dimmer);min-width:20px}
+.row:hover .row-i{color:var(--hot)}
+.row-t{font-size:clamp(17px,2.1vw,24px);line-height:1.1;letter-spacing:-.4px}
+.row:hover .row-t{color:#fff}
+.row-g{margin-left:auto;font-size:10px;color:var(--dimmer);letter-spacing:.8px;
+  text-transform:uppercase;white-space:nowrap;text-align:right}
+.row:hover .row-g{color:var(--dim)}
+.row-x{max-height:0;opacity:0;transition:max-height .4s cubic-bezier(.16,1,.3,1),opacity .3s ease}
+.row:hover .row-x,.row:focus-visible .row-x{max-height:200px;opacity:1}
+.row-xi{padding:0 16px 16px 50px;display:flex;gap:14px;align-items:flex-start}
+.row-b{font-size:11.5px;color:var(--mute);line-height:1.65;max-width:52ch}
+.row-o{margin-left:auto;font-size:10px;letter-spacing:1px;color:var(--hot);
+  border:1px solid var(--hot-lo);padding:4px 9px;white-space:nowrap}
+
+/* ---- right: text column ---- */
+.right{min-height:0;overflow-y:auto;padding:34px 34px 40px 30px}
+h1{font-size:15px;font-weight:400;letter-spacing:.5px}
+h1 .s{color:var(--dimmer)}
+.contact{margin-top:10px;font-size:11.5px;color:var(--mute);line-height:1.95}
+.contact i{font-style:normal;color:var(--dimmer);display:inline-block;min-width:54px}
+.contact b{color:var(--hot);font-weight:400}
+.lede{margin-top:22px;font-size:11.5px;color:var(--mute);line-height:1.8;max-width:58ch}
+.edu{margin-top:12px;font-size:11px;color:var(--dim)}
+.lbl{margin:30px 0 10px;font-size:10px;color:var(--dim);
+  letter-spacing:1.6px;text-transform:uppercase}
+
+/* cascading folders */
+.fold{border-top:1px solid var(--line)}
+.f{border-bottom:1px solid var(--line)}
+.f>summary{list-style:none;cursor:pointer;padding:9px 4px;display:flex;
+  gap:10px;align-items:baseline;font-size:11.5px;color:var(--mute);transition:.2s}
+.f>summary::-webkit-details-marker{display:none}
+.f>summary:hover{color:#ddd;background:#0c0e0b}
+.f .ar{color:var(--dimmer);font-size:9px;transition:transform .25s ease}
+.f[open] .ar{transform:rotate(90deg);color:var(--hot)}
+.f[open]>summary{color:#ddd}
+.f-body{padding:2px 4px 14px 24px}
+.f-sub{font-size:11px;color:var(--dim);line-height:1.65;margin-bottom:9px;max-width:56ch}
+.f-med{position:relative;width:100%;max-width:300px;aspect-ratio:4/3;
+  background:#000;border:1px solid var(--line);overflow:hidden}
+.f-med img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.f-sw{position:absolute;left:0;right:0;bottom:0;display:flex;gap:1px;background:rgba(0,0,0,.5)}
+.f-sw button{flex:1;background:rgba(0,0,0,.45);border:0;cursor:pointer;font:inherit;
+  font-size:9px;letter-spacing:.4px;color:#777;padding:4px 2px;transition:.18s}
+.f-sw button.on{color:var(--hot-hi);background:rgba(95,143,76,.14)}
+.f-sw button:hover{color:#ccc}
+
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line)}
+.cap{background:var(--bg);padding:9px 11px}
+.cap i{font-style:normal;display:block;font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;color:var(--hot);margin-bottom:2px}
+.cap span{font-size:10.5px;color:var(--dim);line-height:1.55}
+
+.note{margin-top:26px;padding:11px 13px;border:1px solid var(--line);
+  background:var(--panel);font-size:10.5px;color:#5e5e5e;line-height:1.6}
+.note b{color:var(--hot);font-weight:400;letter-spacing:1.2px;font-size:9.5px}
+footer{margin-top:22px;font-size:10px;color:#242424}
+
+@media(max-width:860px){
+  body{height:auto;overflow:auto}
+  main{grid-template-columns:1fr;height:auto}
+  .left{padding:26px 18px 0;border-right:0}
+  .stack{overflow:visible;padding-right:0}
+  .right{overflow:visible;padding:26px 18px 36px}
+  .row-x{max-height:200px;opacity:1}
+  .row-xi{padding-left:16px;flex-direction:column;gap:9px}
+  .row-o{margin-left:0}
+  #bg .m.on{opacity:.1}
+  #idle{display:none}
+}
+
+/* idle showcase caption, sits in the gutter under the stack so it never
+   covers a row. reserves its height so the stack does not jump. */
+#idle{flex:0 0 auto;min-height:62px;padding:16px 16px 0;pointer-events:none;
+  border-top:1px solid var(--line);margin-top:14px;margin-right:14px;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+#idle.on{opacity:1;transform:translateY(0)}
+#idle i{font-style:normal;display:block;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--hot-lo);margin-bottom:3px}
+#idle b{font-weight:400;font-size:14px;color:#8d8d8d;letter-spacing:-.3px}
+#idle span{display:block;font-size:10.5px;color:var(--dimmer);line-height:1.5;margin-top:2px}
+"""
+
+HOME_JS = """
+const BG=document.getElementById('bg');
+const cache={};
+function bgShow(src){
+  for(const k in cache) cache[k].classList.remove('on');
+  if(!src) return;
+  let el=cache[src];
+  if(!el){
+    if(/\\.mp4$/.test(src)){
+      el=document.createElement('video');
+      el.src=src; el.muted=true; el.loop=true; el.playsInline=true;
+      el.setAttribute('playsinline',''); el.preload='auto';
+    }else{
+      el=document.createElement('img'); el.src=src; el.alt='';
+    }
+    el.className='m'; cache[src]=el; BG.appendChild(el);
+  }
+  el.classList.add('on');
+  if(el.play) el.play().catch(()=>{});
+}
+/* idle: with nothing hovered, drift through the projects and name what each
+   one is the best example of. any hover takes over, and it picks back up a
+   few seconds after the pointer leaves. */
+const IDLE=document.getElementById('idle');
+const ROWS=[...document.querySelectorAll('.row')];
+let idleAt=-1, idleT=null, resumeT=null, idling=false;
+function idleStep(){
+  idling=true;
+  idleAt=(idleAt+1)%ROWS.length;
+  const r=ROWS[idleAt];
+  bgShow(r.dataset.bg);
+  IDLE.classList.remove('on');
+  setTimeout(()=>{
+    if(!idling) return;
+    IDLE.innerHTML='<i>'+r.dataset.i+' / '+ROWS.length.toString().padStart(2,'0')+
+      '</i><b>'+r.dataset.t+'</b><span>'+r.dataset.show+'</span>';
+    IDLE.classList.add('on');
+  },500);
+  idleT=setTimeout(idleStep,7000);
+}
+function idleStop(){
+  idling=false; clearTimeout(idleT); clearTimeout(resumeT);
+  IDLE.classList.remove('on');
+}
+function idleLater(ms){
+  clearTimeout(resumeT);
+  resumeT=setTimeout(()=>{ idleAt=-1; idleStep(); },ms);
+}
+ROWS.forEach(r=>{
+  const s=r.dataset.bg;
+  const over=()=>{ idleStop(); bgShow(s); };
+  const out=()=>{ bgShow(null); idleLater(2500); };
+  r.addEventListener('mouseenter',over);
+  r.addEventListener('focus',over);
+  r.addEventListener('mouseleave',out);
+  r.addEventListener('blur',out);
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden) idleStop(); else idleLater(600);
+});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+   !matchMedia('(max-width:860px)').matches) idleLater(1600);
+/* folders: cycle their clips while open and on screen */
+document.querySelectorAll('.f').forEach(f=>{
+  const img=f.querySelector('.f-med img'); if(!img) return;
+  const set=JSON.parse(f.dataset.set||'[]'); if(set.length<2) return;
+  const btns=[...f.querySelectorAll('.f-sw button')];
+  let cur=0,timer=null;
+  const show=i=>{cur=i;img.src=set[i][0];btns.forEach((b,bi)=>b.classList.toggle('on',bi===i))};
+  const queue=()=>{clearTimeout(timer);
+    timer=setTimeout(()=>{show((cur+1)%set.length);queue()},set[cur][2]||3000)};
+  btns.forEach((b,i)=>b.addEventListener('click',e=>{e.preventDefault();show(i);queue()}));
+  f.addEventListener('toggle',()=>{ if(f.open) queue(); else clearTimeout(timer); });
+});
+"""
+
+def head(title, desc, canon, extra_css="", rel=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{canon}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+{extra_css}<style>{CSS_VARS}</style>
+"""
+
+def build_home():
+    rows = []
+    for i, p in enumerate(data.PROJECTS, 1):
+        rows.append(
+f"""      <a class="row" href="{p['id']}/" data-bg="{p['bg']}" data-i="{i:02d}"
+         data-t="{p['title']}" data-show="{p.get('show','')}">
+        <div class="row-head"><span class="row-i">{i:02d}</span>
+          <span class="row-t">{p['title']}</span>
+          <span class="row-g">{p['tag']}</span></div>
+        <div class="row-x"><div class="row-xi">
+          <span class="row-b">{p['blurb']}</span>
+          <span class="row-o">open &rarr;</span></div></div>
+      </a>""")
+
+    folders = []
+    for a in data.ATW:
+        js = json.dumps(a['imgs'])
+        sw = ''
+        if len(a['imgs']) > 1:
+            sw = '<div class="f-sw">' + ''.join(
+                f'<button class="{"on" if i==0 else ""}">{c}</button>'
+                for i, (s, c, m) in enumerate(a['imgs'])) + '</div>'
+        folders.append(
+f"""      <details class="f" data-set='{js}'>
+        <summary><span class="ar">&#9654;</span>{a['name']}</summary>
+        <div class="f-body"><p class="f-sub">{a['sub']}</p>
+          <div class="f-med"><img src="{a['imgs'][0][0]}" alt="" loading="lazy">{sw}</div>
+        </div></details>""")
+
+    caps = ''.join(f'<div class="cap"><i>{k}</i><span>{v}</span></div>'
+                   for k, v in data.CAPABILITIES)
+    contact = ''.join(
+        f'<i>{k}</i>{"<b>"+v+"</b>" if hot else v}<br>' for k, v, hot in data.CONTACT)
+
+    desc = ("Engineering portfolio: electric motorbike conversion with self-balancing "
+            "robotics, VW/Audi ECU flashing and custom firmware, M82 shield sunglasses "
+            "with tilted contra-rotating hinges, animatronic tail and metal fabrication.")
+    html = head("xoddx", desc, data.SITE + "/") + f"""<style>{HOME_CSS}</style>
+</head>
+<body>
+<div id="bg"></div>
+<main>
+  <section class="left">
+    <p class="lbl" style="margin:0 0 10px">projects</p>
+    <div class="stack">
+{chr(10).join(rows)}
+    </div>
+    <div id="idle"></div>
+  </section>
+
+  <section class="right">
+    <h1>xoddx <span class="s">/ engineering</span></h1>
+    <p class="contact">{contact}</p>
+    <p class="lede">{data.INTRO}</p>
+    <p class="edu">{data.EDU}</p>
+
+    <p class="lbl">along the way</p>
+    <div class="fold">
+{chr(10).join(folders)}
+    </div>
+
+    <p class="lbl">capabilities</p>
+    <div class="caps">{caps}</div>
+
+    <div class="note"><b>STILL BUILDING</b><br>
+      Ever growing. Projects get added as they get documented, and the ones already
+      here are still moving.</div>
+    <footer>&copy; xoddx</footer>
+  </section>
+</main>
+<script>{HOME_JS}</script>
+</body>
+</html>
+"""
+    W('index.html', html)
+    return len(html)
+
+# ---------------------------------------------------------------- project pages
+PROJ_CSS = """
+body{max-width:980px;margin:0 auto;padding:34px 24px 80px}
+.back{font-size:11px;color:var(--dim);text-decoration:none;display:inline-block;margin-bottom:26px}
+.back:hover{color:var(--hot)}
+h1{font-size:clamp(22px,4vw,34px);font-weight:400;letter-spacing:-1px;line-height:1.05}
+.tag{font-size:10px;color:var(--dim);letter-spacing:1.4px;text-transform:uppercase;margin-top:8px}
+.blurb{font-size:12px;color:var(--mute);line-height:1.8;max-width:62ch;margin-top:16px}
+.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.links a{font-size:10px;letter-spacing:.5px;color:var(--dim);text-decoration:none;
+  border:1px solid var(--line);padding:4px 9px;transition:.2s}
+.links a:hover{border-color:var(--hot-lo);color:var(--hot)}
+.flag{margin-top:16px;display:inline-block;font-size:10px;letter-spacing:1.6px;
+  color:#b05a5a;border:1px solid #3a1f1f;background:#140808;padding:5px 10px}
+.stage{margin-top:46px;border-top:1px solid var(--line);padding-top:20px}
+.st-h{display:flex;align-items:baseline;gap:12px}
+.st-n{font-size:10px;color:var(--hot)}
+.st-t{font-size:16px;color:#e4e4e4}
+.st-d{font-size:12px;color:var(--mute);line-height:1.8;max-width:66ch;margin-top:12px}
+.st-d b{color:#cfcfcf;font-weight:400}
+.shots{display:grid;gap:14px;margin-top:20px;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.shot{border:1px solid var(--line);background:#050505}
+.shot img{width:100%;display:block;object-fit:contain;max-height:460px;background:#050505}
+.shot p{font-size:10.5px;color:var(--dimmer);padding:7px 9px;line-height:1.5}
+footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--line);padding-top:16px}
+"""
+
+def build_projects():
+    out = []
+    for p in data.PROJECTS:
+        stages = []
+        for s in p['stages']:
+            shots = ''.join(
+                f'<figure class="shot"><img src="../{src}" alt="" loading="lazy">'
+                f'<p>{cap}</p></figure>' for src, cap in s['imgs'])
+            stages.append(
+f"""  <section class="stage">
+    <div class="st-h"><span class="st-n">stage {s['n']}</span><span class="st-t">{s['name']}</span></div>
+    <p class="st-d">{s['desc']}</p>
+    <div class="shots">{shots}</div>
+  </section>""")
+
+        links = list(p.get('links', []))
+        if p.get('scroll'):
+            links = [('scroll the build &rarr;', 'scroll.html')] + links
+        lk = ('<div class="links">' + ''.join(
+            f'<a href="{u}"{" target=_blank rel=noopener" if u.startswith("http") else ""}>{l}</a>'
+            for l, u in links) + '</div>') if links else ''
+        flag = ('<div class="flag">NONFUNCTIONAL / DOES NOT FIRE / DEMONSTRATION ONLY</div>'
+                if p.get('nonfunctional') else '')
+
+        html = head(f"xoddx / {p['title']}", p['blurb'][:300],
+                    f"{data.SITE}/{p['id']}/") + f"""<style>{PROJ_CSS}</style>
+</head>
+<body>
+<a class="back" href="../">&larr; xoddx</a>
+<h1>{p['title']}</h1>
+<p class="tag">{p['tag']}</p>
+<p class="blurb">{p['blurb']}</p>
+{lk}{flag}
+{chr(10).join(stages)}
+<footer><a class="back" href="../" style="margin:0">&larr; xoddx</a> &nbsp; &copy; xoddx</footer>
+</body>
+</html>
+"""
+        d = os.path.join(ROOT, p['id'])
+        os.path.isdir(d) or os.makedirs(d)
+        W(os.path.join(p['id'], 'index.html'), html)
+        out.append(p['id'])
+    return out
+
+if __name__ == '__main__':
+    n = build_home()
+    ids = build_projects()
+    print('index.html %d bytes' % n)
+    print('pages: ' + ', '.join('%s/' % i for i in ids))

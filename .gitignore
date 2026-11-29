@@ -1,8 +1,12 @@
-﻿*.mov
+*.mov
 *.mp4
+!bg_*.mp4
+!m82/assets/*.mp4
 tailgif.gif
 ebike1.png
 ebike2.png
 tail.png
+david.jpg
 
 .claude/
+__pycache__/
