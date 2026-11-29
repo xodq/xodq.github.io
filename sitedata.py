@@ -10,10 +10,8 @@ CONTACT = [
 ]
 
 INTRO = (
-    "Fabrication, embedded control and reverse engineering. I cut and weld the "
-    "steel, design and print the parts, build the electronics and write the "
-    "firmware that runs them, then test on hardware I own. Everything here went "
-    "from nothing to working, mostly from salvage, on a student budget."
+    "Fabrication, embedded control and reverse engineering. Everything here "
+    "went from nothing to working, mostly from salvage, on a student budget."
 )
 
 EDU = "pre-engineering associate's, BCTC. finished at 17."
@@ -48,6 +46,103 @@ PROJECTS = [
             "anything ran on hardware, and there is a failsafe cut on the throttle line.",
     "imgs": [("gif_bikerobotics.gif", "self-balancing run in the garage"),
              ("gif_sim.gif", "MuJoCo sim, PPO training rollout")]},
+ ]},
+{
+ "id": "m82", "show": "mechanism design, hinges that should not fold flat but do", "title": "m82", "tag": "shield sunglasses, contra-rotating hinges",
+ "bg": "m82/assets/m82-1600.mp4", "hero": "m82_assembled.jpg",
+ "scroll": True,
+ "blurb": "shield sunglasses where the temples are two barrett m82s. the hinges sit on "
+          "tilted axes that turn against each other, so the rifles stack and the pair "
+          "still folds flat.",
+ "stages": [
+   {"n": "01", "name": "the hinges",
+    "desc": "Two rifles cannot fold onto the same plane, so each hinge sits on an "
+            "<b>axis tilted 19&deg;, one each way</b>. The right temple drops as it closes "
+            "and the left rides over it, so the pair folds flat. The first version was "
+            "print-in-place, but sampling the as-printed gaps found <b>flakes down to "
+            "0.0 mm</b>, enough to weld a metal hinge shut. The current one prints as "
+            "separate parts with an <b>M2 screw as the hinge pin</b> and magnets that snap "
+            "the temples into the open stop.",
+    "imgs": [("m82_folded.jpg", "folded flat, right temple under, left over"),
+             ("m82_assembled.jpg", "open, worn position")]},
+   {"n": "02", "name": "blades + lens",
+    "desc": "The front of each temple takes either a <b>one-piece blade plate</b> or "
+            "<b>three fan blades on a pivot</b> that swing out and rest on a holding lip. "
+            "The lens is 1/16\" polycarbonate cut from a flat pattern, either cold-flexed "
+            "round or creased into <b>nine facets</b> to match the band.",
+    "imgs": [("m82_blades.jpg", "fan blades swung out")]},
+   {"n": "03", "name": "exploded",
+    "desc": "Frame, two hollow temples, plates or blades, lens, nose pads, magnets and "
+            "screws. Designed for <b>SLM AlSi10Mg</b> with drain holes so no powder gets "
+            "trapped in the hollow temples, plus a PLA+ print set. Not ordered in metal "
+            "yet. Every geometry change gets re-checked for clearance through the full "
+            "fold, both ways.",
+    "imgs": [("m82_exploded.jpg", "exploded view")]},
+ ]},
+{
+ "id": "smgprototype", "show": "steel cut, welded and machined from my own CAD",
+ "title": "smgprototype", "tag": "metal + polymer prototype fabrication",
+ "bg": "bg_smg.mp4", "hero": "smg.png", "nonfunctional": True,
+ "blurb": "nonfunctional demonstration build. does not fire, barrel deliberately "
+          "undersized, blank rounds at most. 4mm steel frame, aluminium slide, "
+          "printed furniture. it exists to show the fabrication.",
+ "stages": [
+   {"n": "01", "name": "CAD assembly",
+    "desc": "Designed as a complete assembly rather than loose parts so travel and "
+            "clearance could be checked before anything got cut. <b>The bolt uses a "
+            "dual-rail design taken from the M3 grease gun</b> and the overall "
+            "architecture is closest to a PA Luty, but every part is my own, worked out "
+            "by studying WW2 machine guns, watching teardowns and reverse engineering "
+            "how the mechanisms index. Modelled both ways, suppressed and unsuppressed.",
+    "imgs": [("smg.png", "CAD, suppressor fitted"),
+             ("smgbare.png", "CAD, without suppressor")]},
+   {"n": "02", "name": "steel fabrication",
+    "desc": "Frame was <b>cut out of 4mm steel by hand</b> and welded up, with aluminium "
+            "brackets clamped on to hold everything square through the welding. Collars "
+            "retain the ECM'd barrel in the frame. My machine tops out at aluminium, so "
+            "I CNC'd the brackets and the smaller parts and cut the steel by hand. All "
+            "the plastics and the magazine are printed, which kept iteration cheap while "
+            "the metal parts stayed fixed.",
+    "imgs": [("gif_smgframe.gif", "welded steel frame"),
+             ("smgIRL.jpg", "assembled: 4mm steel frame, ECM'd barrel held in collars")]},
+   {"n": "03", "name": "to be finished",
+    "desc": "<b>This does not fire and is not built to.</b> The barrel is deliberately "
+            "undersized, so it is a demonstration piece only. What is left is the moving "
+            "group: the <b>slide is aluminium with steel fastened between the layers</b> "
+            "where the wear and lockup loads would land, and the <b>trigger sear is still "
+            "to be machined from steel with the bolt still to be CNC'd</b>.",
+    "imgs": [("smgIRL.jpg", "current state, moving group still outstanding"),
+             ("smgbare.png", "unsuppressed CAD for comparison")]},
+ ]},
+{
+ "id": "zippolaser", "show": "power electronics debugged down to the headroom maths",
+ "title": "zippolaser", "tag": "445nm laser in a zippo case",
+ "bg": "bg_zippo.mp4", "hero": "gif_zippo_light.gif",
+ "blurb": "dead zippo case rebuilt around a near 2W blue diode laser, buck "
+          "constant-current driver and an external 18650 pack. lights a cigarette "
+          "in about two seconds.",
+ "stages": [
+   {"n": "01", "name": "the build",
+    "desc": "The lighter was broken, so the insert came out and the case became a "
+            "housing. Inside is a <b>445nm M140 diode pressed into a brass barrel with "
+            "a glass G-2 collimating lens</b> and a momentary illuminated pushbutton "
+            "through the side. Driver and battery live outside on a short cord, which "
+            "keeps the heat and the bulk out of a case with no room or airflow. About "
+            "<b>$33 in parts</b>, the 2S2P pack salvaged. The first driver was an LM317 "
+            "current source and <b>it never regulated</b>: 4.3V diode plus 1.25V "
+            "reference plus 2V chip dropout needs 7.6V from a pack sitting at 7.4V. "
+            "Swapped to an <b>LM2596 CC/CV buck</b>, set on a six-resistor dummy load, "
+            "holding 1.4A down to about 6V.",
+    "imgs": [("gif_zippo_guts.gif",
+              "the guts in hand: pushbutton, driver board, cord out the base")]},
+   {"n": "02", "name": "in use",
+    "desc": "At 1.4A the diode takes about 6W in for about 2W of light, and the brass "
+            "barrel is the whole heatsink, so it runs <b>5 second bursts</b> and cools "
+            "between them. The diode is A-type, which puts the barrel at positive, so it "
+            "is <b>wrapped in Kapton</b> to keep the zippo shell from going live. OD5+ "
+            "445nm eyewear on before power, every time.",
+    "imgs": [("gif_zippo_light.gif", "lighting a cigarette"),
+             ("gif_zippo_focus.gif", "beam through smoke at full focus")]},
  ]},
 {
  "id": "clusterleg", "show": "firmware reverse engineered, binary patched, reflashed", "title": "clusterleg", "tag": "vag tuning, flashing + custom firmware",
@@ -88,119 +183,8 @@ PROJECTS = [
              ("cl_deck-disclaimer.png", "launch disclaimer and credits")]},
  ]},
 {
- "id": "m82", "show": "mechanism design, hinges that should not fold flat but do", "title": "m82", "tag": "shield sunglasses, contra-rotating hinges",
- "bg": "m82/assets/m82-720.mp4", "hero": "m82_assembled.jpg",
- "scroll": True,
- "blurb": "shield sunglasses where the temples are two barrett m82s. the hinges sit on "
-          "tilted axes that turn against each other, so the rifles stack and the pair "
-          "still folds flat.",
- "stages": [
-   {"n": "01", "name": "the hinges",
-    "desc": "Two rifles cannot fold onto the same plane, so each hinge sits on an "
-            "<b>axis tilted 19&deg;, one each way</b>. The right temple drops as it closes "
-            "and the left rides over it, so the pair folds flat. The first version was "
-            "print-in-place, but sampling the as-printed gaps found <b>flakes down to "
-            "0.0 mm</b>, enough to weld a metal hinge shut. The current one prints as "
-            "separate parts with an <b>M2 screw as the hinge pin</b> and magnets that snap "
-            "the temples into the open stop.",
-    "imgs": [("m82_folded.jpg", "folded flat, right temple under, left over"),
-             ("m82_assembled.jpg", "open, worn position")]},
-   {"n": "02", "name": "blades + lens",
-    "desc": "The front of each temple takes either a <b>one-piece blade plate</b> or "
-            "<b>three fan blades on a pivot</b> that swing out and rest on a holding lip. "
-            "The lens is 1/16\" polycarbonate cut from a flat pattern, either cold-flexed "
-            "round or creased into <b>nine facets</b> to match the band.",
-    "imgs": [("m82_blades.jpg", "fan blades swung out")]},
-   {"n": "03", "name": "exploded",
-    "desc": "Frame, two hollow temples, plates or blades, lens, nose pads, magnets and "
-            "screws. Designed for <b>SLM AlSi10Mg</b> with drain holes so no powder gets "
-            "trapped in the hollow temples, plus a PLA+ print set. Not ordered in metal "
-            "yet. Every geometry change gets re-checked for clearance through the full "
-            "fold, both ways.",
-    "imgs": [("m82_exploded.jpg", "exploded view")]},
- ]},
-{
- "id": "zippolaser", "show": "power electronics debugged down to the headroom maths",
- "title": "zippolaser", "tag": "445nm laser in a zippo case",
- "bg": "gif_zippo_light.gif", "hero": "gif_zippo_light.gif",
- "blurb": "dead zippo case rebuilt around a near 2W blue diode laser, buck "
-          "constant-current driver and an external 18650 pack. lights a cigarette "
-          "in about two seconds.",
- "stages": [
-   {"n": "01", "name": "the build",
-    "desc": "The lighter was broken, so the insert came out and the case became a "
-            "housing. Inside is a <b>445nm M140 diode pressed into a brass barrel with "
-            "a glass G-2 collimating lens</b> and a momentary illuminated pushbutton "
-            "through the side. Driver and battery live outside on a short cord, which "
-            "keeps the heat and the bulk out of a case with no room or airflow. About "
-            "<b>$33 in parts</b>, the 2S2P pack salvaged. The first driver was an LM317 "
-            "current source and <b>it never regulated</b>: 4.3V diode plus 1.25V "
-            "reference plus 2V chip dropout needs 7.6V from a pack sitting at 7.4V. "
-            "Swapped to an <b>LM2596 CC/CV buck</b>, set on a six-resistor dummy load, "
-            "holding 1.4A down to about 6V.",
-    "imgs": [("gif_zippo_guts.gif",
-              "the guts in hand: pushbutton, driver board, cord out the base")]},
-   {"n": "02", "name": "in use",
-    "desc": "At 1.4A the diode takes about 6W in for about 2W of light, and the brass "
-            "barrel is the whole heatsink, so it runs <b>5 second bursts</b> and cools "
-            "between them. The diode is A-type, which puts the barrel at positive, so it "
-            "is <b>wrapped in Kapton</b> to keep the zippo shell from going live. OD5+ "
-            "445nm eyewear on before power, every time.",
-    "imgs": [("gif_zippo_light.gif", "lighting a cigarette"),
-             ("gif_zippo_focus.gif", "beam through smoke at full focus")]},
- ]},
-{
- "id": "smgprototype", "show": "steel cut, welded and machined from my own CAD",
- "title": "smgprototype", "tag": "metal + polymer prototype fabrication",
- "bg": "gif_smgframe.gif", "hero": "smg.png", "nonfunctional": True,
- "blurb": "nonfunctional demonstration build. does not fire, barrel deliberately "
-          "undersized, blank rounds at most. 4mm steel frame, aluminium slide, "
-          "printed furniture. it exists to show the fabrication.",
- "stages": [
-   {"n": "01", "name": "CAD assembly",
-    "desc": "Designed as a complete assembly rather than loose parts so travel and "
-            "clearance could be checked before anything got cut. <b>The bolt uses a "
-            "dual-rail design taken from the M3 grease gun</b> and the overall "
-            "architecture is closest to a PA Luty, but every part is my own, worked out "
-            "by studying WW2 machine guns, watching teardowns and reverse engineering "
-            "how the mechanisms index. Modelled both ways, suppressed and unsuppressed.",
-    "imgs": [("smg.png", "CAD, suppressor fitted"),
-             ("smgbare.png", "CAD, without suppressor")]},
-   {"n": "02", "name": "steel fabrication",
-    "desc": "Frame was <b>cut out of 4mm steel by hand</b> and welded up, with aluminium "
-            "brackets clamped on to hold everything square through the welding. Collars "
-            "retain the ECM'd barrel in the frame. My machine tops out at aluminium, so "
-            "I CNC'd the brackets and the smaller parts and cut the steel by hand. All "
-            "the plastics and the magazine are printed, which kept iteration cheap while "
-            "the metal parts stayed fixed.",
-    "imgs": [("gif_smgframe.gif", "welded steel frame"),
-             ("smgIRL.jpg", "assembled: 4mm steel frame, ECM'd barrel held in collars")]},
-   {"n": "03", "name": "to be finished",
-    "desc": "<b>This does not fire and is not built to.</b> The barrel is deliberately "
-            "undersized, so it is a demonstration piece only. What is left is the moving "
-            "group: the <b>slide is aluminium with steel fastened between the layers</b> "
-            "where the wear and lockup loads would land, and the <b>trigger sear is still "
-            "to be machined from steel with the bolt still to be CNC'd</b>.",
-    "imgs": [("smgIRL.jpg", "current state, moving group still outstanding"),
-             ("smgbare.png", "unsuppressed CAD for comparison")]},
- ]},
-{
- "id": "vapetaser", "show": "salvaged cells turned into a working high voltage build",
- "title": "vapetaser", "tag": "dead vape cells into a working taser",
- "bg": "bg_vapetaser.mp4", "hero": "vapetaser.jpg",
- "blurb": "built out of disposable vapes pulled from the bin. the cells people throw "
-          "away still hold charge, so they drive the step up and the arc.",
- "stages": [
-   {"n": "01", "name": "the build",
-    "desc": "Disposable vapes get binned with a <b>usable lithium cell still in them</b>. "
-            "Gutted the body, kept the cell, and packed the step up and the output "
-            "electrodes back into the same shell so the whole thing stays handheld. "
-            "It arcs on demand, on power that was already paid for and thrown out.",
-    "imgs": [("vapetaser.mp4", "arcing, sound on")]},
- ]},
-{
  "id": "tail", "show": "designed, built and sold on commission", "title": "tail", "tag": "animatronic tail, designed and sold",
- "bg": "gif_tail.gif", "hero": "cut_tail.png",
+ "bg": "bg_tail.mp4", "hero": "cut_tail.png",
  "blurb": "segmented tail driven off a single high-torque servo, working as a pendulum "
           "so the whole spine swings from one input. built on commission and sold.",
  "stages": [
@@ -220,6 +204,20 @@ PROJECTS = [
             "through, too loose and it flops instead of carrying the wave. Tuned the "
             "joints and the taper until one servo sweep reads as a single continuous motion.",
     "imgs": [("gif_tail.gif", "assembled tail under servo drive")]},
+ ]},
+{
+ "id": "vapetaser", "show": "salvaged cells turned into a working high voltage build",
+ "title": "vapetaser", "tag": "dead vape cells into a working taser",
+ "bg": "bg_vapetaser.mp4", "hero": "vapetaser.jpg",
+ "blurb": "built out of disposable vapes pulled from the bin. the cells people throw "
+          "away still hold charge, so they drive the step up and the arc.",
+ "stages": [
+   {"n": "01", "name": "the build",
+    "desc": "Disposable vapes get binned with a <b>usable lithium cell still in them</b>. "
+            "Gutted the body, kept the cell, and packed the step up and the output "
+            "electrodes back into the same shell so the whole thing stays handheld. "
+            "It arcs on demand, on power that was already paid for and thrown out.",
+    "imgs": [("vapetaser.mp4", "arcing, sound on")]},
  ]},
 {
  "id": "rcflame", "show": "mechanical actuation and ignition, safe to run", "title": "rcflame", "tag": "remote controlled flame torrent",

@@ -47,12 +47,15 @@ a{color:inherit}
 
 body{height:100vh;overflow:hidden}
 #bg{position:fixed;inset:0;z-index:0;background:#070707}
-#bg .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:0;transition:opacity .5s ease;
-  filter:grayscale(.1) contrast(1.02) brightness(1.14) saturate(1.05)}
-#bg .m.on{opacity:.62}
+/* The source clips are small, several only 320px wide, so stretching them
+   over the viewport turned them to mush. They sit centred at their own size
+   instead, capped to the frame, which keeps them sharp and readable. */
+#bg .m{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:auto;height:auto;max-width:min(62vw,1100px);max-height:88vh;
+  object-fit:contain;opacity:0;transition:opacity .45s ease}
+#bg .m.on{opacity:1}
 #bg::after{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 76% at 50% 48%,transparent,#070707 94%)}
+  background:radial-gradient(ellipse 62% 80% at 50% 50%,transparent 62%,#070707 100%)}
 /* the two panels hug the edges and leave the middle clear for the video */
 main{position:relative;z-index:1;height:100vh;display:grid;
   grid-template-columns:clamp(260px,25vw,340px) 1fr clamp(230px,22vw,300px);gap:0}
@@ -188,25 +191,25 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-b">gas pit bike stripped to the frame, rebuilt electric, then handed to a controller that rides it with nobody on the seat.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
-      <a class="row" href="clusterleg/" data-bg="cl_deck-flash.png" data-i="02"
-         data-t="clusterleg" data-show="firmware reverse engineered, binary patched, reflashed">
-        <div class="row-head"><span class="row-i">02</span>
-          <span class="row-t">clusterleg</span>
-          <span class="row-g">vag tuning, flashing + custom firmware</span></div>
-        <div class="row-x"><div class="row-xi">
-          <span class="row-b">tuning, flashing and custom firmware for volkswagen auto group cars, tested on my own 2017 a3. engine, transmission and instrument cluster, through a DIY ESP32 CAN bridge instead of a paid diagnostic app.</span>
-          <span class="row-o">open &rarr;</span></div></div>
-      </a>
-      <a class="row" href="m82/" data-bg="m82/assets/m82-720.mp4" data-i="03"
+      <a class="row" href="m82/" data-bg="m82/assets/m82-1600.mp4" data-i="02"
          data-t="m82" data-show="mechanism design, hinges that should not fold flat but do">
-        <div class="row-head"><span class="row-i">03</span>
+        <div class="row-head"><span class="row-i">02</span>
           <span class="row-t">m82</span>
           <span class="row-g">shield sunglasses, contra-rotating hinges</span></div>
         <div class="row-x"><div class="row-xi">
           <span class="row-b">shield sunglasses where the temples are two barrett m82s. the hinges sit on tilted axes that turn against each other, so the rifles stack and the pair still folds flat.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
-      <a class="row" href="zippolaser/" data-bg="gif_zippo_light.gif" data-i="04"
+      <a class="row" href="smgprototype/" data-bg="bg_smg.mp4" data-i="03"
+         data-t="smgprototype" data-show="steel cut, welded and machined from my own CAD">
+        <div class="row-head"><span class="row-i">03</span>
+          <span class="row-t">smgprototype</span>
+          <span class="row-g">metal + polymer prototype fabrication</span></div>
+        <div class="row-x"><div class="row-xi">
+          <span class="row-b">nonfunctional demonstration build. does not fire, barrel deliberately undersized, blank rounds at most. 4mm steel frame, aluminium slide, printed furniture. it exists to show the fabrication.</span>
+          <span class="row-o">open &rarr;</span></div></div>
+      </a>
+      <a class="row" href="zippolaser/" data-bg="bg_zippo.mp4" data-i="04"
          data-t="zippolaser" data-show="power electronics debugged down to the headroom maths">
         <div class="row-head"><span class="row-i">04</span>
           <span class="row-t">zippolaser</span>
@@ -215,31 +218,31 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-b">dead zippo case rebuilt around a near 2W blue diode laser, buck constant-current driver and an external 18650 pack. lights a cigarette in about two seconds.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
-      <a class="row" href="smgprototype/" data-bg="gif_smgframe.gif" data-i="05"
-         data-t="smgprototype" data-show="steel cut, welded and machined from my own CAD">
+      <a class="row" href="clusterleg/" data-bg="cl_deck-flash.png" data-i="05"
+         data-t="clusterleg" data-show="firmware reverse engineered, binary patched, reflashed">
         <div class="row-head"><span class="row-i">05</span>
-          <span class="row-t">smgprototype</span>
-          <span class="row-g">metal + polymer prototype fabrication</span></div>
+          <span class="row-t">clusterleg</span>
+          <span class="row-g">vag tuning, flashing + custom firmware</span></div>
         <div class="row-x"><div class="row-xi">
-          <span class="row-b">nonfunctional demonstration build. does not fire, barrel deliberately undersized, blank rounds at most. 4mm steel frame, aluminium slide, printed furniture. it exists to show the fabrication.</span>
+          <span class="row-b">tuning, flashing and custom firmware for volkswagen auto group cars, tested on my own 2017 a3. engine, transmission and instrument cluster, through a DIY ESP32 CAN bridge instead of a paid diagnostic app.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
-      <a class="row" href="vapetaser/" data-bg="bg_vapetaser.mp4" data-i="06"
-         data-t="vapetaser" data-show="salvaged cells turned into a working high voltage build">
-        <div class="row-head"><span class="row-i">06</span>
-          <span class="row-t">vapetaser</span>
-          <span class="row-g">dead vape cells into a working taser</span></div>
-        <div class="row-x"><div class="row-xi">
-          <span class="row-b">built out of disposable vapes pulled from the bin. the cells people throw away still hold charge, so they drive the step up and the arc.</span>
-          <span class="row-o">open &rarr;</span></div></div>
-      </a>
-      <a class="row" href="tail/" data-bg="gif_tail.gif" data-i="07"
+      <a class="row" href="tail/" data-bg="bg_tail.mp4" data-i="06"
          data-t="tail" data-show="designed, built and sold on commission">
-        <div class="row-head"><span class="row-i">07</span>
+        <div class="row-head"><span class="row-i">06</span>
           <span class="row-t">tail</span>
           <span class="row-g">animatronic tail, designed and sold</span></div>
         <div class="row-x"><div class="row-xi">
           <span class="row-b">segmented tail driven off a single high-torque servo, working as a pendulum so the whole spine swings from one input. built on commission and sold.</span>
+          <span class="row-o">open &rarr;</span></div></div>
+      </a>
+      <a class="row" href="vapetaser/" data-bg="bg_vapetaser.mp4" data-i="07"
+         data-t="vapetaser" data-show="salvaged cells turned into a working high voltage build">
+        <div class="row-head"><span class="row-i">07</span>
+          <span class="row-t">vapetaser</span>
+          <span class="row-g">dead vape cells into a working taser</span></div>
+        <div class="row-x"><div class="row-xi">
+          <span class="row-b">built out of disposable vapes pulled from the bin. the cells people throw away still hold charge, so they drive the step up and the arc.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="rcflame/" data-bg="bg_flame.mp4" data-i="08"
@@ -260,7 +263,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
   <section class="right">
     <h1>xoddx <span class="s">/ engineering</span></h1>
     <p class="contact"><i>discord</i><b>ddxoxd</b><br><i>mail</i>xoddx@proton.me<br><i>voice</i>773 536 9010<br></p>
-    <p class="lede">Fabrication, embedded control and reverse engineering. I cut and weld the steel, design and print the parts, build the electronics and write the firmware that runs them, then test on hardware I own. Everything here went from nothing to working, mostly from salvage, on a student budget.</p>
+    <p class="lede">Fabrication, embedded control and reverse engineering. Everything here went from nothing to working, mostly from salvage, on a student budget.</p>
     <p class="edu">pre-engineering associate's, BCTC. finished at 17.</p>
 
     <p class="lbl">along the way</p>
@@ -309,15 +312,22 @@ footer{margin-top:18px;font-size:9px;color:#242424}
 <script>
 const BG=document.getElementById('bg');
 const cache={};
+/* Only the visible clip is allowed to decode. Leaving the others playing
+   behind opacity 0 pinned the CPU and made every hover stutter. */
 function bgShow(src){
-  for(const k in cache) cache[k].classList.remove('on');
+  for(const k in cache){
+    const el=cache[k];
+    if(k===src) continue;
+    el.classList.remove('on');
+    if(el.pause) el.pause();
+  }
   if(!src) return;
   let el=cache[src];
   if(!el){
     if(/\.mp4$/.test(src)){
       el=document.createElement('video');
-      el.src=src; el.muted=true; el.loop=true; el.playsInline=true;
-      el.setAttribute('playsinline',''); el.preload='auto';
+      el.muted=true; el.loop=true; el.playsInline=true;
+      el.setAttribute('playsinline',''); el.preload='metadata'; el.src=src;
     }else{
       el=document.createElement('img'); el.src=src; el.alt='';
     }
@@ -326,6 +336,26 @@ function bgShow(src){
   el.classList.add('on');
   if(el.play) el.play().catch(()=>{});
 }
+/* Warm the clips up one at a time while the page is idle, so the first
+   hover is not also a cold download. */
+(function warm(){
+  const srcs=[...document.querySelectorAll('.row')].map(r=>r.dataset.bg);
+  let i=0;
+  const next=()=>{
+    if(i>=srcs.length) return;
+    const s=srcs[i++];
+    if(/\.mp4$/.test(s)){
+      const v=document.createElement('video');
+      v.muted=true; v.preload='auto'; v.src=s;
+      v.addEventListener('loadeddata',()=>{ v.remove(); schedule(); },{once:true});
+      v.addEventListener('error',()=>{ v.remove(); schedule(); },{once:true});
+      v.style.display='none'; document.body.appendChild(v);
+    }else{ new Image().src=s; schedule(); }
+  };
+  const schedule=()=>('requestIdleCallback' in window)
+    ? requestIdleCallback(next,{timeout:4000}) : setTimeout(next,900);
+  addEventListener('load',()=>setTimeout(schedule,1200));
+})();
 /* idle: with nothing hovered, drift through the projects and name what each
    one is the best example of. any hover takes over, and it picks back up a
    few seconds after the pointer leaves. */

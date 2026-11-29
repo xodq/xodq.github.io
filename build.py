@@ -29,12 +29,15 @@ a{color:inherit}
 HOME_CSS = CSS_VARS + """
 body{height:100vh;overflow:hidden}
 #bg{position:fixed;inset:0;z-index:0;background:#070707}
-#bg .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:0;transition:opacity .5s ease;
-  filter:grayscale(.1) contrast(1.02) brightness(1.14) saturate(1.05)}
-#bg .m.on{opacity:.62}
+/* The source clips are small, several only 320px wide, so stretching them
+   over the viewport turned them to mush. They sit centred at their own size
+   instead, capped to the frame, which keeps them sharp and readable. */
+#bg .m{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:auto;height:auto;max-width:min(62vw,1100px);max-height:88vh;
+  object-fit:contain;opacity:0;transition:opacity .45s ease}
+#bg .m.on{opacity:1}
 #bg::after{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 76% at 50% 48%,transparent,#070707 94%)}
+  background:radial-gradient(ellipse 62% 80% at 50% 50%,transparent 62%,#070707 100%)}
 /* the two panels hug the edges and leave the middle clear for the video */
 main{position:relative;z-index:1;height:100vh;display:grid;
   grid-template-columns:clamp(260px,25vw,340px) 1fr clamp(230px,22vw,300px);gap:0}
@@ -158,15 +161,22 @@ footer{margin-top:18px;font-size:9px;color:#242424}
 HOME_JS = """
 const BG=document.getElementById('bg');
 const cache={};
+/* Only the visible clip is allowed to decode. Leaving the others playing
+   behind opacity 0 pinned the CPU and made every hover stutter. */
 function bgShow(src){
-  for(const k in cache) cache[k].classList.remove('on');
+  for(const k in cache){
+    const el=cache[k];
+    if(k===src) continue;
+    el.classList.remove('on');
+    if(el.pause) el.pause();
+  }
   if(!src) return;
   let el=cache[src];
   if(!el){
     if(/\\.mp4$/.test(src)){
       el=document.createElement('video');
-      el.src=src; el.muted=true; el.loop=true; el.playsInline=true;
-      el.setAttribute('playsinline',''); el.preload='auto';
+      el.muted=true; el.loop=true; el.playsInline=true;
+      el.setAttribute('playsinline',''); el.preload='metadata'; el.src=src;
     }else{
       el=document.createElement('img'); el.src=src; el.alt='';
     }
@@ -175,6 +185,26 @@ function bgShow(src){
   el.classList.add('on');
   if(el.play) el.play().catch(()=>{});
 }
+/* Warm the clips up one at a time while the page is idle, so the first
+   hover is not also a cold download. */
+(function warm(){
+  const srcs=[...document.querySelectorAll('.row')].map(r=>r.dataset.bg);
+  let i=0;
+  const next=()=>{
+    if(i>=srcs.length) return;
+    const s=srcs[i++];
+    if(/\.mp4$/.test(s)){
+      const v=document.createElement('video');
+      v.muted=true; v.preload='auto'; v.src=s;
+      v.addEventListener('loadeddata',()=>{ v.remove(); schedule(); },{once:true});
+      v.addEventListener('error',()=>{ v.remove(); schedule(); },{once:true});
+      v.style.display='none'; document.body.appendChild(v);
+    }else{ new Image().src=s; schedule(); }
+  };
+  const schedule=()=>('requestIdleCallback' in window)
+    ? requestIdleCallback(next,{timeout:4000}) : setTimeout(next,900);
+  addEventListener('load',()=>setTimeout(schedule,1200));
+})();
 /* idle: with nothing hovered, drift through the projects and name what each
    one is the best example of. any hover takes over, and it picks back up a
    few seconds after the pointer leaves. */
