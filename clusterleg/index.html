@@ -52,8 +52,13 @@ h1{font-size:clamp(22px,4vw,34px);font-weight:400;letter-spacing:-1px;line-heigh
   grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .shot{border:1px solid var(--line);background:#050505}
 .shot img,.shot video{width:100%;display:block;object-fit:contain;max-height:460px;background:#050505}
-.shot.vid{max-width:420px}
+.shot.vid{max-width:420px;position:relative}
 .shot.vid video{max-height:600px}
+.unmute{position:absolute;top:9px;right:9px;z-index:2;cursor:pointer;
+  font:inherit;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--hot);background:rgba(7,7,7,.8);border:1px solid var(--hot-lo);
+  padding:4px 8px;transition:.2s}
+.unmute:hover{color:#fff;border-color:var(--hot)}
 .shot p{font-size:10.5px;color:var(--dimmer);padding:7px 9px;line-height:1.5}
 footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--line);padding-top:16px}
 </style>
@@ -80,5 +85,32 @@ footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--l
     <div class="shots"><figure class="shot"><img src="../cl_deck-flash.png" alt="" loading="lazy"><p>resuming a flash at block 4</p></figure><figure class="shot"><img src="../cl_deck-disclaimer.png" alt="" loading="lazy"><p>launch disclaimer and credits</p></figure></div>
   </section>
 <footer><a class="back" href="../" style="margin:0">&larr; xoddx</a> &nbsp; &copy; xoddx</footer>
+<script>
+/* Clips autoplay looping. Browsers refuse autoplay with sound until the page
+   has been interacted with, so each one starts muted with a tap-to-hear badge
+   and the first click, key or scroll anywhere turns the sound on for good. */
+(function(){
+  const vids=[...document.querySelectorAll('.shot.vid video')];
+  if(!vids.length) return;
+  let on=false;
+  vids.forEach(v=>{
+    v.muted=true;
+    v.play().catch(()=>{});
+    const b=document.createElement('button');
+    b.className='unmute'; b.type='button'; b.textContent='tap for sound';
+    b.addEventListener('click',e=>{e.stopPropagation(); unmute();});
+    v.parentNode.insertBefore(b,v.nextSibling);
+    v.addEventListener('volumechange',()=>{
+      b.style.display=(v.muted||!v.volume)?'':'none';
+    });
+  });
+  function unmute(){
+    if(on) return; on=true;
+    vids.forEach(v=>{ v.muted=false; v.volume=1; v.play().catch(()=>{v.muted=true;}); });
+  }
+  ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>
+    document.addEventListener(ev,unmute,{once:true,passive:true}));
+})();
+</script>
 </body>
 </html>
