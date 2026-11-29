@@ -51,7 +51,8 @@ h1{font-size:clamp(22px,4vw,34px);font-weight:400;letter-spacing:-1px;line-heigh
 .shots{display:grid;gap:14px;margin-top:20px;
   grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .shot{border:1px solid var(--line);background:#050505}
-.shot img{width:100%;display:block;object-fit:contain;max-height:460px;background:#050505}
+.shot img,.shot video{width:100%;display:block;object-fit:contain;max-height:460px;background:#050505}
+.shot.vid video{max-height:560px}
 .shot p{font-size:10.5px;color:var(--dimmer);padding:7px 9px;line-height:1.5}
 footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--line);padding-top:16px}
 </style>
@@ -69,7 +70,7 @@ footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--l
   </section>
   <section class="stage">
     <div class="st-h"><span class="st-n">stage 02</span><span class="st-t">electric conversion</span></div>
-    <p class="st-d">Built the pack by hand. <b>Salvaged 18650 cells, capacity matched, nickel strip spot welded</b> into a series-parallel block sized to the frame cavity. Mid-drive motor onto the reworked mounts, chain to the stock rear sprocket, ESC on the tray. First real load test was a burnout against the wall.</p>
+    <p class="st-d">Built the pack by hand. <b>Salvaged 18650 cells, capacity matched, nickel strip spot welded</b> into a series-parallel block sized to the frame cavity. Mid-drive motor onto the reworked mounts, chain to the stock rear sprocket, ESC on the tray. <b>Tops out at 63 mph even with the controller limited to 100A.</b> First real load test was a burnout against the wall.</p>
     <div class="shots"><figure class="shot"><img src="../gif_bikecover.gif" alt="" loading="lazy"><p>finished conversion</p></figure><figure class="shot"><img src="../liionbatteryreconstruction.jpg" alt="" loading="lazy"><p>pack reconstruction, spot welded nickel strip</p></figure><figure class="shot"><img src="../gif_burnout.gif" alt="" loading="lazy"><p>first loaded pull, burnout test</p></figure></div>
   </section>
   <section class="stage">

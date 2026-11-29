@@ -32,16 +32,20 @@ body{height:100vh;overflow:hidden}
 #bg .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:0;transition:opacity .5s ease;filter:grayscale(.45) contrast(1.05)}
 #bg .m.on{opacity:.17}
+#bg .m.on{opacity:.3}
 #bg::after{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 30% 50%,transparent,#070707 78%)}
+  background:radial-gradient(ellipse 46% 62% at 50% 48%,transparent,#070707 86%)}
+/* the two panels hug the edges and leave the middle clear for the video */
 main{position:relative;z-index:1;height:100vh;display:grid;
-  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0}
+  grid-template-columns:clamp(260px,25vw,340px) 1fr clamp(230px,22vw,300px);gap:0}
+.gap{pointer-events:none}
 
 /* ---- left: project stack ---- */
 .left{display:flex;flex-direction:column;min-height:0;
-  padding:34px 0 20px 34px;border-right:1px solid var(--line)}
+  padding:26px 0 16px 26px;border-right:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(7,7,7,.92),rgba(7,7,7,.62))}
 .stack{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
-  border-top:1px solid var(--line);padding-right:14px}
+  border-top:1px solid var(--line);padding-right:12px}
 .row{display:block;text-decoration:none;border-bottom:1px solid var(--line);
   position:relative;overflow:hidden;transition:background .25s ease}
 .row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
@@ -49,46 +53,54 @@ main{position:relative;z-index:1;height:100vh;display:grid;
   transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
 .row:hover,.row:focus-visible{background:#0c0e0b;outline:none}
-.row-head{display:flex;align-items:baseline;gap:14px;padding:15px 16px}
-.row-i{font-size:10px;color:var(--dimmer);min-width:20px}
+.row-head{display:block;padding:10px 12px}
+.row-i{font-size:9px;color:var(--dimmer);margin-right:9px}
 .row:hover .row-i{color:var(--hot)}
-.row-t{font-size:clamp(17px,2.1vw,24px);line-height:1.1;letter-spacing:-.4px}
+.row-t{font-size:14px;line-height:1.15;letter-spacing:-.2px;color:#b9b9b9}
 .row:hover .row-t{color:#fff}
-.row-g{margin-left:auto;font-size:10px;color:var(--dimmer);letter-spacing:.8px;
-  text-transform:uppercase;white-space:nowrap;text-align:right}
+.row-g{display:block;font-size:8.5px;color:var(--dimmer);letter-spacing:1px;
+  text-transform:uppercase;margin-top:2px;padding-left:23px}
 .row:hover .row-g{color:var(--dim)}
 .row-x{max-height:0;opacity:0;transition:max-height .4s cubic-bezier(.16,1,.3,1),opacity .3s ease}
-.row:hover .row-x,.row:focus-visible .row-x{max-height:200px;opacity:1}
-.row-xi{padding:0 16px 16px 50px;display:flex;gap:14px;align-items:flex-start}
-.row-b{font-size:11.5px;color:var(--mute);line-height:1.65;max-width:52ch}
-.row-o{margin-left:auto;font-size:10px;letter-spacing:1px;color:var(--hot);
-  border:1px solid var(--hot-lo);padding:4px 9px;white-space:nowrap}
+.row:hover .row-x,.row:focus-visible .row-x{max-height:220px;opacity:1}
+.row-xi{padding:0 12px 12px 35px;display:block}
+.row-b{display:block;font-size:10px;color:var(--mute);line-height:1.6}
+.row-o{display:inline-block;margin-top:7px;font-size:8.5px;letter-spacing:1.2px;
+  color:var(--hot);border:1px solid var(--hot-lo);padding:3px 7px;white-space:nowrap}
 
 /* ---- right: text column ---- */
-.right{min-height:0;overflow-y:auto;padding:34px 34px 40px 30px}
-h1{font-size:15px;font-weight:400;letter-spacing:.5px}
+.right{min-height:0;overflow-y:auto;padding:26px 22px 32px 20px;
+  border-left:1px solid var(--line);
+  background:linear-gradient(270deg,rgba(7,7,7,.92),rgba(7,7,7,.62))}
+h1{font-size:12px;font-weight:400;letter-spacing:.6px}
 h1 .s{color:var(--dimmer)}
-.contact{margin-top:10px;font-size:11.5px;color:var(--mute);line-height:1.95}
-.contact i{font-style:normal;color:var(--dimmer);display:inline-block;min-width:54px}
+.contact{margin-top:8px;font-size:10px;color:var(--mute);line-height:1.85}
+.contact i{font-style:normal;color:var(--dimmer);display:inline-block;min-width:44px}
 .contact b{color:var(--hot);font-weight:400}
-.lede{margin-top:22px;font-size:11.5px;color:var(--mute);line-height:1.8;max-width:58ch}
-.edu{margin-top:12px;font-size:11px;color:var(--dim)}
-.lbl{margin:30px 0 10px;font-size:10px;color:var(--dim);
-  letter-spacing:1.6px;text-transform:uppercase}
+/* lede sits folded away until hovered, so the column stays low profile */
+.lede{margin-top:14px;font-size:10px;color:var(--dim);line-height:1.7;
+  max-height:2.6em;overflow:hidden;cursor:default;
+  transition:max-height .45s cubic-bezier(.16,1,.3,1),color .3s ease;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);
+  mask-image:linear-gradient(#000 55%,transparent)}
+.lede:hover{max-height:22em;color:var(--mute);-webkit-mask-image:none;mask-image:none}
+.edu{margin-top:9px;font-size:9.5px;color:var(--dimmer)}
+.lbl{margin:22px 0 7px;font-size:8.5px;color:var(--dim);
+  letter-spacing:1.8px;text-transform:uppercase}
 
 /* cascading folders */
 .fold{border-top:1px solid var(--line)}
 .f{border-bottom:1px solid var(--line)}
-.f>summary{list-style:none;cursor:pointer;padding:9px 4px;display:flex;
-  gap:10px;align-items:baseline;font-size:11.5px;color:var(--mute);transition:.2s}
+.f>summary{list-style:none;cursor:pointer;padding:6px 3px;display:flex;
+  gap:8px;align-items:baseline;font-size:10px;color:var(--dim);transition:.2s}
 .f>summary::-webkit-details-marker{display:none}
-.f>summary:hover{color:#ddd;background:#0c0e0b}
-.f .ar{color:var(--dimmer);font-size:9px;transition:transform .25s ease}
+.f>summary:hover{color:#ccc;background:#0c0e0b}
+.f .ar{color:var(--dimmer);font-size:7px;transition:transform .25s ease}
 .f[open] .ar{transform:rotate(90deg);color:var(--hot)}
-.f[open]>summary{color:#ddd}
-.f-body{padding:2px 4px 14px 24px}
-.f-sub{font-size:11px;color:var(--dim);line-height:1.65;margin-bottom:9px;max-width:56ch}
-.f-med{position:relative;width:100%;max-width:300px;aspect-ratio:4/3;
+.f[open]>summary{color:#ccc}
+.f-body{padding:2px 3px 11px 18px}
+.f-sub{font-size:9.5px;color:var(--dimmer);line-height:1.6;margin-bottom:7px}
+.f-med{position:relative;width:100%;max-width:230px;aspect-ratio:4/3;
   background:#000;border:1px solid var(--line);overflow:hidden}
 .f-med img{width:100%;height:100%;object-fit:cover;opacity:.75}
 .f-sw{position:absolute;left:0;right:0;bottom:0;display:flex;gap:1px;background:rgba(0,0,0,.5)}
@@ -97,42 +109,50 @@ h1 .s{color:var(--dimmer)}
 .f-sw button.on{color:var(--hot-hi);background:rgba(95,143,76,.14)}
 .f-sw button:hover{color:#ccc}
 
-.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-  gap:1px;background:var(--line);border:1px solid var(--line)}
-.cap{background:var(--bg);padding:9px 11px}
-.cap i{font-style:normal;display:block;font-size:10px;letter-spacing:1px;
-  text-transform:uppercase;color:var(--hot);margin-bottom:2px}
-.cap span{font-size:10.5px;color:var(--dim);line-height:1.55}
+/* capabilities: one line each, the detail unfolds on hover */
+.caps{border-top:1px solid var(--line)}
+.cap{border-bottom:1px solid var(--line);padding:5px 3px;cursor:default;
+  transition:background .2s ease}
+.cap:hover{background:#0c0e0b}
+.cap i{font-style:normal;display:block;font-size:8.5px;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--dim);transition:color .2s ease}
+.cap:hover i{color:var(--hot)}
+.cap span{display:block;font-size:9.5px;color:var(--dimmer);line-height:1.5;
+  max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .35s cubic-bezier(.16,1,.3,1),opacity .25s ease}
+.cap:hover span{max-height:60px;opacity:1;margin-top:2px}
 
-.note{margin-top:26px;padding:11px 13px;border:1px solid var(--line);
-  background:var(--panel);font-size:10.5px;color:#5e5e5e;line-height:1.6}
-.note b{color:var(--hot);font-weight:400;letter-spacing:1.2px;font-size:9.5px}
-footer{margin-top:22px;font-size:10px;color:#242424}
+.note{margin-top:20px;padding:9px 10px;border:1px solid var(--line);
+  background:var(--panel);font-size:9.5px;color:#505050;line-height:1.55}
+.note b{color:var(--hot);font-weight:400;letter-spacing:1.2px;font-size:8.5px}
+footer{margin-top:18px;font-size:9px;color:#242424}
 
-@media(max-width:860px){
+@media(max-width:980px){
   body{height:auto;overflow:auto}
   main{grid-template-columns:1fr;height:auto}
-  .left{padding:26px 18px 0;border-right:0}
+  .gap{display:none}
+  .left{padding:22px 16px 0;border-right:0;background:none}
   .stack{overflow:visible;padding-right:0}
-  .right{overflow:visible;padding:26px 18px 36px}
-  .row-x{max-height:200px;opacity:1}
-  .row-xi{padding-left:16px;flex-direction:column;gap:9px}
-  .row-o{margin-left:0}
-  #bg .m.on{opacity:.1}
+  .right{overflow:visible;padding:22px 16px 32px;border-left:0;background:none}
+  .row-x{max-height:220px;opacity:1}
+  .row-xi{padding-left:12px}
+  .lede{max-height:none;-webkit-mask-image:none;mask-image:none;color:var(--mute)}
+  .cap span{max-height:60px;opacity:1;margin-top:2px}
+  #bg .m.on{opacity:.12}
   #idle{display:none}
 }
 
 /* idle showcase caption, sits in the gutter under the stack so it never
    covers a row. reserves its height so the stack does not jump. */
-#idle{flex:0 0 auto;min-height:62px;padding:16px 16px 0;pointer-events:none;
-  border-top:1px solid var(--line);margin-top:14px;margin-right:14px;
+#idle{flex:0 0 auto;min-height:50px;padding:11px 12px 0;pointer-events:none;
+  border-top:1px solid var(--line);margin-top:10px;margin-right:12px;
   opacity:0;transform:translateY(6px);
   transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
 #idle.on{opacity:1;transform:translateY(0)}
-#idle i{font-style:normal;display:block;font-size:9px;letter-spacing:2px;
-  text-transform:uppercase;color:var(--hot-lo);margin-bottom:3px}
-#idle b{font-weight:400;font-size:14px;color:#8d8d8d;letter-spacing:-.3px}
-#idle span{display:block;font-size:10.5px;color:var(--dimmer);line-height:1.5;margin-top:2px}
+#idle i{font-style:normal;display:block;font-size:8px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--hot-lo);margin-bottom:2px}
+#idle b{font-weight:400;font-size:11.5px;color:#7e7e7e;letter-spacing:-.2px}
+#idle span{display:block;font-size:9.5px;color:var(--dimmer);line-height:1.45;margin-top:1px}
 """
 
 HOME_JS = """
@@ -280,6 +300,8 @@ f"""      <details class="f" data-set='{js}'>
     <div id="idle"></div>
   </section>
 
+  <div class="gap"></div>
+
   <section class="right">
     <h1>xoddx <span class="s">/ engineering</span></h1>
     <p class="contact">{contact}</p>
@@ -330,7 +352,8 @@ h1{font-size:clamp(22px,4vw,34px);font-weight:400;letter-spacing:-1px;line-heigh
 .shots{display:grid;gap:14px;margin-top:20px;
   grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .shot{border:1px solid var(--line);background:#050505}
-.shot img{width:100%;display:block;object-fit:contain;max-height:460px;background:#050505}
+.shot img,.shot video{width:100%;display:block;object-fit:contain;max-height:460px;background:#050505}
+.shot.vid video{max-height:560px}
 .shot p{font-size:10.5px;color:var(--dimmer);padding:7px 9px;line-height:1.5}
 footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--line);padding-top:16px}
 """
@@ -340,9 +363,16 @@ def build_projects():
     for p in data.PROJECTS:
         stages = []
         for s in p['stages']:
-            shots = ''.join(
-                f'<figure class="shot"><img src="../{src}" alt="" loading="lazy">'
-                f'<p>{cap}</p></figure>' for src, cap in s['imgs'])
+            def media(src, cap):
+                if src.endswith('.mp4'):
+                    poster = src[:-4] + '.jpg'
+                    pa = f' poster="../{poster}"' if os.path.exists(
+                        os.path.join(ROOT, poster)) else ''
+                    return (f'<figure class="shot vid"><video src="../{src}"{pa} controls '
+                            f'playsinline preload="metadata"></video><p>{cap}</p></figure>')
+                return (f'<figure class="shot"><img src="../{src}" alt="" loading="lazy">'
+                        f'<p>{cap}</p></figure>')
+            shots = ''.join(media(src, cap) for src, cap in s['imgs'])
             stages.append(
 f"""  <section class="stage">
     <div class="st-h"><span class="st-n">stage {s['n']}</span><span class="st-t">{s['name']}</span></div>

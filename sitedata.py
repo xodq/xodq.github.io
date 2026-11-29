@@ -35,7 +35,8 @@ PROJECTS = [
     "desc": "Built the pack by hand. <b>Salvaged 18650 cells, capacity matched, nickel "
             "strip spot welded</b> into a series-parallel block sized to the frame "
             "cavity. Mid-drive motor onto the reworked mounts, chain to the stock rear "
-            "sprocket, ESC on the tray. First real load test was a burnout against the wall.",
+            "sprocket, ESC on the tray. <b>Tops out at 63 mph even with the controller "
+            "limited to 100A.</b> First real load test was a burnout against the wall.",
     "imgs": [("gif_bikecover.gif", "finished conversion"),
              ("liionbatteryreconstruction.jpg", "pack reconstruction, spot welded nickel strip"),
              ("gif_burnout.gif", "first loaded pull, burnout test")]},
@@ -152,6 +153,20 @@ PROJECTS = [
             "to be machined from steel with the bolt still to be CNC'd</b>.",
     "imgs": [("smgIRL.jpg", "current state, moving group still outstanding"),
              ("smgbare.png", "unsuppressed CAD for comparison")]},
+ ]},
+{
+ "id": "vapetaser", "show": "salvaged cells turned into a working high voltage build",
+ "title": "vapetaser", "tag": "dead vape cells into a working taser",
+ "bg": "bg_vapetaser.mp4", "hero": "vapetaser.jpg",
+ "blurb": "built out of disposable vapes pulled from the bin. the cells people throw "
+          "away still hold charge, so they drive the step up and the arc.",
+ "stages": [
+   {"n": "01", "name": "the build",
+    "desc": "Disposable vapes get binned with a <b>usable lithium cell still in them</b>. "
+            "Gutted the body, kept the cell, and packed the step up and the output "
+            "electrodes back into the same shell so the whole thing stays handheld. "
+            "It arcs on demand, on power that was already paid for and thrown out.",
+    "imgs": [("vapetaser.mp4", "arcing, sound on")]},
  ]},
 {
  "id": "tail", "show": "designed, built and sold on commission", "title": "tail", "tag": "animatronic tail, designed and sold",
