@@ -123,7 +123,7 @@ h1 .s{color:var(--dimmer)}
 .f-sub{font-size:9.5px;color:var(--dimmer);line-height:1.6;margin-bottom:7px}
 .f-med{position:relative;width:100%;max-width:230px;aspect-ratio:4/3;
   background:#000;border:1px solid var(--line);overflow:hidden}
-.f-med img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.f-med img{width:100%;height:100%;object-fit:contain;opacity:.85;background:#000}
 .f-sw{position:absolute;left:0;right:0;bottom:0;display:flex;gap:1px;background:rgba(0,0,0,.5)}
 .f-sw button{flex:1;background:rgba(0,0,0,.45);border:0;cursor:pointer;font:inherit;
   font-size:9px;letter-spacing:.4px;color:#777;padding:4px 2px;transition:.18s}
@@ -183,7 +183,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
     <p class="lbl" style="margin:0 0 10px">projects</p>
     <div class="stack">
       <a class="row" href="bike/" data-bg="bg_bike.mp4" data-i="01"
-         data-t="bike" data-show="closed loop balance control running on real hardware">
+         data-t="bike" data-show="closed loop balance control running on real hardware" data-reel="1" data-rank="3">
         <div class="row-head"><span class="row-i">01</span>
           <span class="row-t">bike</span>
           <span class="row-g">electric motorbike + robotics</span></div>
@@ -192,7 +192,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="m82/" data-bg="m82/assets/m82-1600.mp4" data-i="02"
-         data-t="m82" data-show="mechanism design, hinges that should not fold flat but do">
+         data-t="m82" data-show="mechanism design, hinges that should not fold flat but do" data-reel="1" data-rank="0">
         <div class="row-head"><span class="row-i">02</span>
           <span class="row-t">m82</span>
           <span class="row-g">shield sunglasses, contra-rotating hinges</span></div>
@@ -201,7 +201,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="smgprototype/" data-bg="bg_smg.mp4" data-i="03"
-         data-t="smgprototype" data-show="steel cut, welded and machined from my own CAD">
+         data-t="smgprototype" data-show="steel cut, welded and machined from my own CAD" data-reel="1" data-rank="5">
         <div class="row-head"><span class="row-i">03</span>
           <span class="row-t">smgprototype</span>
           <span class="row-g">metal + polymer prototype fabrication</span></div>
@@ -210,7 +210,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="zippolaser/" data-bg="bg_zippo.mp4" data-i="04"
-         data-t="zippolaser" data-show="power electronics debugged down to the headroom maths">
+         data-t="zippolaser" data-show="power electronics debugged down to the headroom maths" data-reel="1" data-rank="1">
         <div class="row-head"><span class="row-i">04</span>
           <span class="row-t">zippolaser</span>
           <span class="row-g">445nm laser in a zippo case</span></div>
@@ -237,7 +237,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="vapetaser/" data-bg="bg_vapetaser.mp4" data-i="07"
-         data-t="vapetaser" data-show="salvaged cells turned into a working high voltage build">
+         data-t="vapetaser" data-show="salvaged cells turned into a working high voltage build" data-reel="1" data-rank="4">
         <div class="row-head"><span class="row-i">07</span>
           <span class="row-t">vapetaser</span>
           <span class="row-g">dead vape cells into a working taser</span></div>
@@ -246,7 +246,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="rcflame/" data-bg="bg_flame.mp4" data-i="08"
-         data-t="rcflame" data-show="mechanical actuation and ignition, safe to run">
+         data-t="rcflame" data-show="mechanical actuation and ignition, safe to run" data-reel="1" data-rank="2">
         <div class="row-head"><span class="row-i">08</span>
           <span class="row-t">rcflame</span>
           <span class="row-g">remote controlled flame torrent</span></div>
@@ -339,7 +339,9 @@ function bgShow(src){
 /* Warm the clips up one at a time while the page is idle, so the first
    hover is not also a cold download. */
 (function warm(){
-  const srcs=[...document.querySelectorAll('.row')].map(r=>r.dataset.bg);
+  const rs=[...document.querySelectorAll('.row')];
+  const srcs=rs.filter(r=>r.dataset.reel==='1').map(r=>r.dataset.bg)
+    .concat(rs.filter(r=>r.dataset.reel!=='1').map(r=>r.dataset.bg));
   let i=0;
   const next=()=>{
     if(i>=srcs.length) return;
@@ -360,7 +362,10 @@ function bgShow(src){
    one is the best example of. any hover takes over, and it picks back up a
    few seconds after the pointer leaves. */
 const IDLE=document.getElementById('idle');
-const ROWS=[...document.querySelectorAll('.row')];
+const ALL=[...document.querySelectorAll('.row')];
+/* the idle reel is a curated subset: only the footage worth looking at */
+const ROWS=ALL.filter(r=>r.dataset.reel==='1')
+  .sort((a,b)=>(+a.dataset.rank)-(+b.dataset.rank));
 let idleAt=-1, idleT=null, resumeT=null, idling=false;
 function idleStep(){
   idling=true;
@@ -370,8 +375,8 @@ function idleStep(){
   IDLE.classList.remove('on');
   setTimeout(()=>{
     if(!idling) return;
-    IDLE.innerHTML='<i>'+r.dataset.i+' / '+ROWS.length.toString().padStart(2,'0')+
-      '</i><b>'+r.dataset.t+'</b><span>'+r.dataset.show+'</span>';
+    IDLE.innerHTML='<i>'+r.dataset.t.toUpperCase()+
+      '</i><b>'+r.dataset.show+'</b>';
     IDLE.classList.add('on');
   },500);
   idleT=setTimeout(idleStep,7000);
@@ -384,7 +389,7 @@ function idleLater(ms){
   clearTimeout(resumeT);
   resumeT=setTimeout(()=>{ idleAt=-1; idleStep(); },ms);
 }
-ROWS.forEach(r=>{
+ALL.forEach(r=>{
   const s=r.dataset.bg;
   const over=()=>{ idleStop(); bgShow(s); };
   const out=()=>{ bgShow(null); idleLater(2500); };
@@ -396,8 +401,8 @@ ROWS.forEach(r=>{
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden) idleStop(); else idleLater(600);
 });
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches &&
-   !matchMedia('(max-width:860px)').matches) idleLater(1600);
+if(ROWS.length && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+   !matchMedia('(max-width:980px)').matches) idleLater(1600);
 /* folders: cycle their clips while open and on screen */
 document.querySelectorAll('.f').forEach(f=>{
   const img=f.querySelector('.f-med img'); if(!img) return;

@@ -16,6 +16,11 @@ INTRO = (
 
 EDU = "pre-engineering associate's at BCTC, in progress."
 
+# Which projects the idle background drifts through, in this order. Only the
+# ones whose footage actually looks good full size: no static screenshots and
+# nothing soft. Hover still works on every row regardless.
+IDLE_REEL = ["m82", "zippolaser", "rcflame", "bike", "vapetaser", "smgprototype"]
+
 PROJECTS = [
 {
  "id": "bike", "show": "closed loop balance control running on real hardware", "title": "bike", "tag": "electric motorbike + robotics",
@@ -233,7 +238,7 @@ PROJECTS = [
             "the spray path and glowing hot enough to light it. Feed runs on its own RC "
             "channel so it cannot fire from a drive input.",
     "imgs": [("flamethrower.jpg", "assembled: butane can, rack and pinion feed, nichrome igniter"),
-             ("gif_flame.gif", "live fire test")]},
+             ("rcflame.mp4", "live fire test, sound on")]},
  ]},
 ]
 

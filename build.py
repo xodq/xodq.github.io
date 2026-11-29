@@ -105,7 +105,7 @@ h1 .s{color:var(--dimmer)}
 .f-sub{font-size:9.5px;color:var(--dimmer);line-height:1.6;margin-bottom:7px}
 .f-med{position:relative;width:100%;max-width:230px;aspect-ratio:4/3;
   background:#000;border:1px solid var(--line);overflow:hidden}
-.f-med img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.f-med img{width:100%;height:100%;object-fit:contain;opacity:.85;background:#000}
 .f-sw{position:absolute;left:0;right:0;bottom:0;display:flex;gap:1px;background:rgba(0,0,0,.5)}
 .f-sw button{flex:1;background:rgba(0,0,0,.45);border:0;cursor:pointer;font:inherit;
   font-size:9px;letter-spacing:.4px;color:#777;padding:4px 2px;transition:.18s}
@@ -188,7 +188,9 @@ function bgShow(src){
 /* Warm the clips up one at a time while the page is idle, so the first
    hover is not also a cold download. */
 (function warm(){
-  const srcs=[...document.querySelectorAll('.row')].map(r=>r.dataset.bg);
+  const rs=[...document.querySelectorAll('.row')];
+  const srcs=rs.filter(r=>r.dataset.reel==='1').map(r=>r.dataset.bg)
+    .concat(rs.filter(r=>r.dataset.reel!=='1').map(r=>r.dataset.bg));
   let i=0;
   const next=()=>{
     if(i>=srcs.length) return;
@@ -209,7 +211,10 @@ function bgShow(src){
    one is the best example of. any hover takes over, and it picks back up a
    few seconds after the pointer leaves. */
 const IDLE=document.getElementById('idle');
-const ROWS=[...document.querySelectorAll('.row')];
+const ALL=[...document.querySelectorAll('.row')];
+/* the idle reel is a curated subset: only the footage worth looking at */
+const ROWS=ALL.filter(r=>r.dataset.reel==='1')
+  .sort((a,b)=>(+a.dataset.rank)-(+b.dataset.rank));
 let idleAt=-1, idleT=null, resumeT=null, idling=false;
 function idleStep(){
   idling=true;
@@ -219,8 +224,8 @@ function idleStep(){
   IDLE.classList.remove('on');
   setTimeout(()=>{
     if(!idling) return;
-    IDLE.innerHTML='<i>'+r.dataset.i+' / '+ROWS.length.toString().padStart(2,'0')+
-      '</i><b>'+r.dataset.t+'</b><span>'+r.dataset.show+'</span>';
+    IDLE.innerHTML='<i>'+r.dataset.t.toUpperCase()+
+      '</i><b>'+r.dataset.show+'</b>';
     IDLE.classList.add('on');
   },500);
   idleT=setTimeout(idleStep,7000);
@@ -233,7 +238,7 @@ function idleLater(ms){
   clearTimeout(resumeT);
   resumeT=setTimeout(()=>{ idleAt=-1; idleStep(); },ms);
 }
-ROWS.forEach(r=>{
+ALL.forEach(r=>{
   const s=r.dataset.bg;
   const over=()=>{ idleStop(); bgShow(s); };
   const out=()=>{ bgShow(null); idleLater(2500); };
@@ -245,8 +250,8 @@ ROWS.forEach(r=>{
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden) idleStop(); else idleLater(600);
 });
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches &&
-   !matchMedia('(max-width:860px)').matches) idleLater(1600);
+if(ROWS.length && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+   !matchMedia('(max-width:980px)').matches) idleLater(1600);
 /* folders: cycle their clips while open and on screen */
 document.querySelectorAll('.f').forEach(f=>{
   const img=f.querySelector('.f-med img'); if(!img) return;
@@ -282,10 +287,13 @@ def head(title, desc, canon, extra_css="", rel=""):
 
 def build_home():
     rows = []
+    reel_rank = {pid: n for n, pid in enumerate(getattr(data, 'IDLE_REEL', []))}
     for i, p in enumerate(data.PROJECTS, 1):
+        reel = ((' data-reel="1" data-rank="%d"' % reel_rank[p['id']])
+                if p['id'] in reel_rank else '')
         rows.append(
 f"""      <a class="row" href="{p['id']}/" data-bg="{p['bg']}" data-i="{i:02d}"
-         data-t="{p['title']}" data-show="{p.get('show','')}">
+         data-t="{p['title']}" data-show="{p.get('show','')}"{reel}>
         <div class="row-head"><span class="row-i">{i:02d}</span>
           <span class="row-t">{p['title']}</span>
           <span class="row-g">{p['tag']}</span></div>
