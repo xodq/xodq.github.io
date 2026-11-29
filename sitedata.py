@@ -150,44 +150,6 @@ PROJECTS = [
              ("gif_zippo_focus.gif", "beam through smoke at full focus")]},
  ]},
 {
- "id": "clusterleg", "show": "firmware reverse engineered, binary patched, reflashed", "title": "clusterleg", "tag": "vag tuning, flashing + custom firmware",
- "bg": "cl_deck-flash.png", "hero": "cl_deck-flash.png",
- "links": [("repo", "https://github.com/xodq/clusterleg"),
-           ("built on VW_Flash", "https://github.com/bri3d/VW_Flash"),
-           ("esp32-isotp-ble-bridge", "https://github.com/bri3d/esp32-isotp-ble-bridge")],
- "blurb": "tuning, flashing and custom firmware for volkswagen auto group cars, tested "
-          "on my own 2017 a3. engine, transmission and instrument cluster, through a DIY "
-          "ESP32 CAN bridge instead of a paid diagnostic app.",
- "stages": [
-   {"n": "01", "name": "the bridge",
-    "desc": "A CAN transceiver into an ESP32 into USB-C, in a <b>case I designed and "
-            "printed</b>, standing in for a paid diagnostic tool. The stock bridge "
-            "firmware hard-codes four CAN links and drops cluster traffic, so I dumped "
-            "it, found the <b>two instructions setting an unused link's CAN IDs</b>, "
-            "retargeted them to the cluster at 0x714/0x77E, and repaired the image "
-            "checksum and SHA-256 so it still boots. Binary patch, no source rebuild.",
-    "imgs": [("cl_bridge.jpg", "the bridge, CAN transceiver into ESP32, in a case I designed")]},
-   {"n": "02", "name": "cluster coding",
-    "desc": "Writes came back refused with <b>UDS NRC 0x24</b> until I worked out VW's "
-            "coding login order: workshop code F198, date F199, then the coding. That "
-            "became a long-coding tool that reads, backs up, changes a byte or bit, "
-            "verifies by readback and restores stock, plus a read-only odometer check "
-            "across modules to spot tampering. With it I turned on the <b>Virtual Cockpit "
-            "S sport layout</b> on my A3, on <b>cluster software 0045</b> where the guides "
-            "say 0069 or newer.",
-    "imgs": [("cl_deck-cluster.png", "cluster page, layout write staged as a dry run")]},
-   {"n": "03", "name": "the deck",
-    "desc": "A dark tkinter deck wrapping every VW_Flash action plus the cluster tools. "
-            "<b>Every button builds an editable command line</b>, with a queue, saved "
-            "playbooks and a real Ctrl+C stop on Windows. Flashing can <b>start from any "
-            "block or do a single block</b> to recover a hung flash instead of redoing all "
-            "five. Every write is a dry run until confirmed, coding is backed up first, "
-            "per-car profiles refuse a mismatched cluster. 32 offline tests against a "
-            "simulated cluster. The tunes it flashes are my own.",
-    "imgs": [("cl_deck-flash.png", "resuming a flash at block 4"),
-             ("cl_deck-disclaimer.png", "launch disclaimer and credits")]},
- ]},
-{
  "id": "tail", "show": "designed, built and sold on commission", "title": "tail", "tag": "animatronic tail, designed and sold",
  "bg": "bg_tail.mp4", "hero": "cut_tail.png",
  "blurb": "segmented tail driven off a single high-torque servo, working as a pendulum "
@@ -239,6 +201,44 @@ PROJECTS = [
             "channel so it cannot fire from a drive input.",
     "imgs": [("flamethrower.jpg", "assembled: butane can, rack and pinion feed, nichrome igniter"),
              ("rcflame.mp4", "live fire test, sound on")]},
+ ]},
+{
+ "id": "clusterleg", "show": "firmware reverse engineered, binary patched, reflashed", "title": "clusterleg", "tag": "vag tuning, flashing + custom firmware",
+ "bg": "cl_deck-flash.png", "hero": "cl_deck-flash.png",
+ "links": [("repo", "https://github.com/xodq/clusterleg"),
+           ("built on VW_Flash", "https://github.com/bri3d/VW_Flash"),
+           ("esp32-isotp-ble-bridge", "https://github.com/bri3d/esp32-isotp-ble-bridge")],
+ "blurb": "tuning, flashing and custom firmware for volkswagen auto group cars, tested "
+          "on my own 2017 a3. engine, transmission and instrument cluster, through a DIY "
+          "ESP32 CAN bridge instead of a paid diagnostic app.",
+ "stages": [
+   {"n": "01", "name": "the bridge",
+    "desc": "A CAN transceiver into an ESP32 into USB-C, in a <b>case I designed and "
+            "printed</b>, standing in for a paid diagnostic tool. The stock bridge "
+            "firmware hard-codes four CAN links and drops cluster traffic, so I dumped "
+            "it, found the <b>two instructions setting an unused link's CAN IDs</b>, "
+            "retargeted them to the cluster at 0x714/0x77E, and repaired the image "
+            "checksum and SHA-256 so it still boots. Binary patch, no source rebuild.",
+    "imgs": [("cl_bridge.jpg", "the bridge, CAN transceiver into ESP32, in a case I designed")]},
+   {"n": "02", "name": "cluster coding",
+    "desc": "Writes came back refused with <b>UDS NRC 0x24</b> until I worked out VW's "
+            "coding login order: workshop code F198, date F199, then the coding. That "
+            "became a long-coding tool that reads, backs up, changes a byte or bit, "
+            "verifies by readback and restores stock, plus a read-only odometer check "
+            "across modules to spot tampering. With it I turned on the <b>Virtual Cockpit "
+            "S sport layout</b> on my A3, on <b>cluster software 0045</b> where the guides "
+            "say 0069 or newer.",
+    "imgs": [("cl_deck-cluster.png", "cluster page, layout write staged as a dry run")]},
+   {"n": "03", "name": "the deck",
+    "desc": "A dark tkinter deck wrapping every VW_Flash action plus the cluster tools. "
+            "<b>Every button builds an editable command line</b>, with a queue, saved "
+            "playbooks and a real Ctrl+C stop on Windows. Flashing can <b>start from any "
+            "block or do a single block</b> to recover a hung flash instead of redoing all "
+            "five. Every write is a dry run until confirmed, coding is backed up first, "
+            "per-car profiles refuse a mismatched cluster. 32 offline tests against a "
+            "simulated cluster. The tunes it flashes are my own.",
+    "imgs": [("cl_deck-flash.png", "resuming a flash at block 4"),
+             ("cl_deck-disclaimer.png", "launch disclaimer and credits")]},
  ]},
 ]
 
