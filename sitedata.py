@@ -14,7 +14,7 @@ INTRO = (
     "went from nothing to working, mostly from salvage, on a student budget."
 )
 
-EDU = "pre-engineering associate's, BCTC. finished at 17."
+EDU = "pre-engineering associate's at BCTC, in progress."
 
 PROJECTS = [
 {
