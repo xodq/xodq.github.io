@@ -189,8 +189,8 @@ PROJECTS = [
 {
  "id": "rcflame", "show": "mechanical actuation and ignition, safe to run", "title": "rcflame", "tag": "remote controlled flame torrent",
  "bg": "bg_flame.mp4", "hero": "flamethrower.jpg",
- "blurb": "combat robot chassis with a rack-driven butane feed and nichrome ignition "
-          "on the front.",
+ "blurb": "butane can in a plastic chassis, rack-driven feed and nichrome ignition, "
+          "all of it on RC.",
  "stages": [
    {"n": "01", "name": "ignition payload",
     "desc": "The <b>rack and pinion drives the butane can forward into a slightly larger "
