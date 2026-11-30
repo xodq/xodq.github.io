@@ -54,7 +54,7 @@ PROJECTS = [
  ]},
 {
  "id": "m82", "show": "mechanism design, hinges that should not fold flat but do", "title": "m82", "tag": "shield sunglasses, contra-rotating hinges",
- "bg": "m82/assets/m82-1600.mp4", "hero": "m82_assembled.jpg",
+ "bg": "m82/assets/m82b-1600.mp4", "hero": "m82_assembled.jpg",
  "scroll": True,
  "blurb": "shield sunglasses where the temples are two barrett m82s. the hinges sit on "
           "tilted axes that turn against each other, so the rifles stack and the pair "

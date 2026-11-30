@@ -44,11 +44,11 @@ main{position:relative;z-index:1;height:100vh;display:grid;
 .gap{pointer-events:none}
 
 /* ---- left: project stack ---- */
-.left{display:flex;flex-direction:column;min-height:0;
-  padding:26px 0 16px 26px;border-right:1px solid var(--line);
+.left{display:flex;flex-direction:column;min-height:0;overflow-y:auto;
+  overscroll-behavior:contain;padding:26px 0 16px 26px;border-right:1px solid var(--line);
   background:linear-gradient(90deg,rgba(7,7,7,.97),rgba(7,7,7,.8))}
-.stack{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
-  border-top:1px solid var(--line);padding-right:12px}
+.stack{flex:0 0 auto;border-top:1px solid var(--line);padding-right:12px}
+.minor{padding-right:12px;margin-top:4px}
 .row{display:block;text-decoration:none;border-bottom:1px solid var(--line);
   position:relative;overflow:hidden;transition:background .25s ease}
 .row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
@@ -77,17 +77,18 @@ main{position:relative;z-index:1;height:100vh;display:grid;
   background:linear-gradient(270deg,rgba(7,7,7,.97),rgba(7,7,7,.8))}
 h1{font-size:12px;font-weight:400;letter-spacing:.6px}
 h1 .s{color:var(--dimmer)}
-.contact{margin-top:8px;font-size:10px;color:var(--mute);line-height:1.85}
+.contact{margin-top:8px;font-size:11px;color:var(--mute);line-height:1.85}
 .contact i{font-style:normal;color:var(--dimmer);display:inline-block;min-width:44px}
 .contact b{color:var(--hot);font-weight:400}
 /* lede sits folded away until hovered, so the column stays low profile */
-.lede{margin-top:14px;font-size:10px;color:var(--dim);line-height:1.7;
+.lede{margin-top:14px;font-size:11px;color:var(--dim);line-height:1.7;
   max-height:2.6em;overflow:hidden;cursor:default;
   transition:max-height .45s cubic-bezier(.16,1,.3,1),color .3s ease;
   -webkit-mask-image:linear-gradient(#000 55%,transparent);
   mask-image:linear-gradient(#000 55%,transparent)}
 .lede:hover{max-height:22em;color:var(--mute);-webkit-mask-image:none;mask-image:none}
-.edu{margin-top:9px;font-size:9.5px;color:var(--dimmer)}
+.edu{margin-top:11px;font-size:10.5px;color:var(--mute);
+  border-left:2px solid var(--hot-lo);padding-left:8px}
 .lbl{margin:22px 0 7px;font-size:8.5px;color:var(--dim);
   letter-spacing:1.8px;text-transform:uppercase}
 
@@ -97,6 +98,7 @@ h1 .s{color:var(--dimmer)}
 .f>summary{list-style:none;cursor:pointer;padding:6px 3px;display:flex;
   gap:8px;align-items:baseline;font-size:10px;color:var(--dim);transition:.2s}
 .f>summary::-webkit-details-marker{display:none}
+.f-med{max-width:200px}
 .f>summary:hover{color:#ccc;background:#0c0e0b}
 .f .ar{color:var(--dimmer);font-size:7px;transition:transform .25s ease}
 .f[open] .ar{transform:rotate(90deg);color:var(--hot)}
@@ -117,10 +119,10 @@ h1 .s{color:var(--dimmer)}
 .cap{border-bottom:1px solid var(--line);padding:5px 3px;cursor:default;
   transition:background .2s ease}
 .cap:hover{background:#0c0e0b}
-.cap i{font-style:normal;display:block;font-size:8.5px;letter-spacing:1.2px;
+.cap i{font-style:normal;display:block;font-size:9.5px;letter-spacing:1.2px;
   text-transform:uppercase;color:var(--dim);transition:color .2s ease}
 .cap:hover i{color:var(--hot)}
-.cap span{display:block;font-size:9.5px;color:var(--dimmer);line-height:1.5;
+.cap span{display:block;font-size:10.5px;color:var(--dimmer);line-height:1.5;
   max-height:0;opacity:0;overflow:hidden;
   transition:max-height .35s cubic-bezier(.16,1,.3,1),opacity .25s ease}
 .cap:hover span{max-height:60px;opacity:1;margin-top:2px}
@@ -336,20 +338,18 @@ f"""      <details class="f" data-set='{js}'>
 {chr(10).join(rows)}
     </div>
     <div id="idle"></div>
+    <p class="lbl">minor</p>
+    <div class="fold minor">
+{chr(10).join(folders)}
+    </div>
   </section>
 
   <div class="gap"></div>
 
   <section class="right">
-    <h1>xoddx <span class="s">/ engineering</span></h1>
     <p class="contact">{contact}</p>
     <p class="lede">{data.INTRO}</p>
     <p class="edu">{data.EDU}</p>
-
-    <p class="lbl">along the way</p>
-    <div class="fold">
-{chr(10).join(folders)}
-    </div>
 
     <p class="lbl">capabilities</p>
     <div class="caps">{caps}</div>
