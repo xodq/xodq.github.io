@@ -28,13 +28,7 @@ PROJECTS = [
  "blurb": "gas pit bike stripped to the frame, rebuilt electric, then handed to a "
           "controller that rides it with nobody on the seat.",
  "stages": [
-   {"n": "01", "name": "combustion teardown",
-    "desc": "Stock gas pit bike, running engine, exhaust and carb all still on it. "
-            "Everything after this came out of stripping it to the bare frame, pulling "
-            "the motor, fuel system and exhaust so the cavity could be measured for a "
-            "pack and the mounts reworked for a mid-drive.",
-    "imgs": [("bikebeforeconversion.jpg", "stock gas pit bike, before teardown")]},
-   {"n": "02", "name": "electric conversion",
+   {"n": "01", "name": "electric conversion",
     "desc": "Built the pack by hand. <b>Salvaged 18650 cells, capacity matched, nickel "
             "strip spot welded</b> into a series-parallel block sized to the frame "
             "cavity. Mid-drive motor onto the reworked mounts, chain to the stock rear "
@@ -43,14 +37,20 @@ PROJECTS = [
     "imgs": [("gif_bikecover.gif", "finished conversion"),
              ("liionbatteryreconstruction.jpg", "pack reconstruction, spot welded nickel strip"),
              ("gif_burnout.gif", "first loaded pull, burnout test")]},
-   {"n": "03", "name": "robotics implementation",
+   {"n": "02", "name": "robotics implementation",
     "desc": "Arduino, IMU and steering servo on the bars so the bike balances itself. "
             "The control law is <b>countersteer to a target roll angle, then correct back "
             "to vertical on yaw error</b>, which is what a rider does without thinking. "
             "The policy was pretrained in a MuJoCo model of the bike with PPO before "
             "anything ran on hardware, and there is a failsafe cut on the throttle line.",
-    "imgs": [("gif_bikerobotics.gif", "self-balancing run in the garage"),
+    "imgs": [("bike_robotics.mp4", "self-balancing run in the garage, throttle tapped to kick it"),
              ("gif_sim.gif", "MuJoCo sim, PPO training rollout")]},
+   {"n": "03", "name": "combustion teardown",
+    "desc": "Stock gas pit bike, running engine, exhaust and carb all still on it. "
+            "Everything after this came out of stripping it to the bare frame, pulling "
+            "the motor, fuel system and exhaust so the cavity could be measured for a "
+            "pack and the mounts reworked for a mid-drive.",
+    "imgs": [("bikebeforeconversion.jpg", "stock gas pit bike, before teardown")]},
  ]},
 {
  "id": "m82", "show": "mechanism design, hinges that should not fold flat but do", "title": "m82", "tag": "shield sunglasses, contra-rotating hinges",

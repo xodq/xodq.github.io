@@ -70,19 +70,19 @@ footer{margin-top:60px;font-size:10px;color:#242424;border-top:1px solid var(--l
 <p class="blurb">gas pit bike stripped to the frame, rebuilt electric, then handed to a controller that rides it with nobody on the seat.</p>
 
   <section class="stage">
-    <div class="st-h"><span class="st-n">stage 01</span><span class="st-t">combustion teardown</span></div>
-    <p class="st-d">Stock gas pit bike, running engine, exhaust and carb all still on it. Everything after this came out of stripping it to the bare frame, pulling the motor, fuel system and exhaust so the cavity could be measured for a pack and the mounts reworked for a mid-drive.</p>
-    <div class="shots"><figure class="shot"><img src="../bikebeforeconversion.jpg" alt="" loading="lazy"><p>stock gas pit bike, before teardown</p></figure></div>
-  </section>
-  <section class="stage">
-    <div class="st-h"><span class="st-n">stage 02</span><span class="st-t">electric conversion</span></div>
+    <div class="st-h"><span class="st-n">stage 01</span><span class="st-t">electric conversion</span></div>
     <p class="st-d">Built the pack by hand. <b>Salvaged 18650 cells, capacity matched, nickel strip spot welded</b> into a series-parallel block sized to the frame cavity. Mid-drive motor onto the reworked mounts, chain to the stock rear sprocket, ESC on the tray. <b>Tops out at 63 mph even with the controller limited to 100A.</b> First real load test was a burnout against the wall.</p>
     <div class="shots"><figure class="shot"><img src="../gif_bikecover.gif" alt="" loading="lazy"><p>finished conversion</p></figure><figure class="shot"><img src="../liionbatteryreconstruction.jpg" alt="" loading="lazy"><p>pack reconstruction, spot welded nickel strip</p></figure><figure class="shot"><img src="../gif_burnout.gif" alt="" loading="lazy"><p>first loaded pull, burnout test</p></figure></div>
   </section>
   <section class="stage">
-    <div class="st-h"><span class="st-n">stage 03</span><span class="st-t">robotics implementation</span></div>
+    <div class="st-h"><span class="st-n">stage 02</span><span class="st-t">robotics implementation</span></div>
     <p class="st-d">Arduino, IMU and steering servo on the bars so the bike balances itself. The control law is <b>countersteer to a target roll angle, then correct back to vertical on yaw error</b>, which is what a rider does without thinking. The policy was pretrained in a MuJoCo model of the bike with PPO before anything ran on hardware, and there is a failsafe cut on the throttle line.</p>
-    <div class="shots"><figure class="shot"><img src="../gif_bikerobotics.gif" alt="" loading="lazy"><p>self-balancing run in the garage</p></figure><figure class="shot"><img src="../gif_sim.gif" alt="" loading="lazy"><p>MuJoCo sim, PPO training rollout</p></figure></div>
+    <div class="shots"><figure class="shot vid"><video src="../bike_robotics.mp4" controls autoplay loop muted playsinline preload="auto"></video><p>self-balancing run in the garage, throttle tapped to kick it</p></figure><figure class="shot"><img src="../gif_sim.gif" alt="" loading="lazy"><p>MuJoCo sim, PPO training rollout</p></figure></div>
+  </section>
+  <section class="stage">
+    <div class="st-h"><span class="st-n">stage 03</span><span class="st-t">combustion teardown</span></div>
+    <p class="st-d">Stock gas pit bike, running engine, exhaust and carb all still on it. Everything after this came out of stripping it to the bare frame, pulling the motor, fuel system and exhaust so the cavity could be measured for a pack and the mounts reworked for a mid-drive.</p>
+    <div class="shots"><figure class="shot"><img src="../bikebeforeconversion.jpg" alt="" loading="lazy"><p>stock gas pit bike, before teardown</p></figure></div>
   </section>
 <footer><a class="back" href="../" style="margin:0">&larr; xoddx</a> &nbsp; &copy; xoddx</footer>
 <script>
