@@ -167,6 +167,17 @@ footer{margin-top:18px;font-size:9px;color:#242424}
   #idle{min-height:38px;padding-top:7px}
 }
 
+/* if someone forces it open on a browser that really is narrow, the three
+   columns still have to fit rather than run off the side. */
+@media(max-width:760px){
+  main{grid-template-columns:minmax(140px,44vw) 1fr minmax(120px,34vw)}
+  .left{padding:14px 0 10px 12px}
+  .right{padding:14px 10px 18px 10px}
+  .row-t{font-size:12px}
+  .note{display:none}
+}
+main,.left,.right{min-width:0}
+
 /* portrait phones get told to turn, because the whole thing is built wide */
 #rot{display:none}
 .port #rot{display:flex;position:fixed;inset:0;z-index:50;background:#070707;
