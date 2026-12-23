@@ -36,68 +36,6 @@ REEL_TIMING = {
 
 PROJECTS = [
 {
- "id": "bike", "show": "closed loop balance control running on real hardware", "title": "bike", "tag": "electric motorbike + robotics",
- "bg": "bg_bike.mp4", "hero": "gif_bikecover.gif",
- "blurb": "gas pit bike stripped to the frame, rebuilt electric, then handed to a "
-          "controller that rides it with nobody on the seat.",
- "stages": [
-   {"n": "01", "name": "electric conversion",
-    "desc": "Built the pack by hand. <b>Salvaged 18650 cells, capacity matched, nickel "
-            "strip spot welded</b> into a series-parallel block sized to the frame "
-            "cavity. Mid-drive motor onto the reworked mounts, chain to the stock rear "
-            "sprocket, ESC on the tray. <b>Tops out at 63 mph even with the controller "
-            "limited to 100A.</b> First real load test was a burnout against the wall.",
-    "imgs": [("gif_bikecover.gif", "finished conversion"),
-             ("liionbatteryreconstruction.jpg", "pack reconstruction, spot welded nickel strip"),
-             ("gif_burnout.gif", "first loaded pull, burnout test")]},
-   {"n": "02", "name": "robotics implementation",
-    "desc": "Arduino, IMU and steering servo on the bars so the bike balances itself. "
-            "The control law is <b>countersteer to a target roll angle, then correct back "
-            "to vertical on yaw error</b>, which is what a rider does without thinking. "
-            "The policy was pretrained in a MuJoCo model of the bike with PPO before "
-            "anything ran on hardware, and there is a failsafe cut on the throttle line.",
-    "imgs": [("bike_robotics.mp4", "self-balancing run in the garage, throttle tapped to kick it"),
-             ("gif_sim.gif", "MuJoCo sim, PPO training rollout")]},
-   {"n": "03", "name": "combustion teardown",
-    "desc": "Stock gas pit bike, running engine, exhaust and carb all still on it. "
-            "Everything after this came out of stripping it to the bare frame, pulling "
-            "the motor, fuel system and exhaust so the cavity could be measured for a "
-            "pack and the mounts reworked for a mid-drive.",
-    "imgs": [("bikebeforeconversion.jpg", "stock gas pit bike, before teardown")]},
- ]},
-{
- "id": "m82", "show": "mechanism design, hinges that should not fold flat but do", "title": "m82", "tag": "shield sunglasses, contra-rotating hinges",
- "bg": "m82/assets/m82b-1600.mp4", "hero": "m82_assembled.jpg",
- "scroll": True,
- "blurb": "shield sunglasses where the temples are two barrett m82s. the hinges sit on "
-          "tilted axes that turn against each other, so the rifles stack and the pair "
-          "still folds flat.",
- "stages": [
-   {"n": "01", "name": "the hinges",
-    "desc": "Two rifles cannot fold onto the same plane, so each hinge sits on an "
-            "<b>axis tilted 19&deg;, one each way</b>. The right temple drops as it closes "
-            "and the left rides over it, so the pair folds flat. The first version was "
-            "print-in-place, but sampling the as-printed gaps found <b>flakes down to "
-            "0.0 mm</b>, enough to weld a metal hinge shut. The current one prints as "
-            "separate parts with an <b>M2 screw as the hinge pin</b> and magnets that snap "
-            "the temples into the open stop.",
-    "imgs": [("m82_folded.jpg", "folded flat, right temple under, left over"),
-             ("m82_assembled.jpg", "open, worn position")]},
-   {"n": "02", "name": "blades + lens",
-    "desc": "The front of each temple takes either a <b>one-piece blade plate</b> or "
-            "<b>three fan blades on a pivot</b> that swing out and rest on a holding lip. "
-            "The lens is 1/16\" polycarbonate cut from a flat pattern, either cold-flexed "
-            "round or creased into <b>nine facets</b> to match the band.",
-    "imgs": [("m82_blades.jpg", "fan blades swung out")]},
-   {"n": "03", "name": "exploded",
-    "desc": "Frame, two hollow temples, plates or blades, lens, nose pads, magnets and "
-            "screws. Designed for <b>SLM AlSi10Mg</b> with drain holes so no powder gets "
-            "trapped in the hollow temples, plus a PLA+ print set. Not ordered in metal "
-            "yet. Every geometry change gets re-checked for clearance through the full "
-            "fold, both ways.",
-    "imgs": [("m82_exploded.jpg", "exploded view")]},
- ]},
-{
  "id": "smgprototype", "show": "steel cut, welded and machined from my own CAD",
  "title": "smgprototype", "tag": "metal + polymer prototype fabrication",
  "bg": "bg_smg.mp4", "hero": "smg.png", "nonfunctional": True,
@@ -132,6 +70,57 @@ PROJECTS = [
     "imgs": [("smgIRL.jpg", "current state, moving group still outstanding"),
              ("smgbare.png", "unsuppressed CAD for comparison")]},
  ]},
+
+{
+ "id": "m82", "show": "mechanism design, hinges that should not fold flat but do", "title": "m82", "tag": "shield sunglasses, contra-rotating hinges",
+ "bg": "m82/assets/m82b-1600.mp4", "hero": "m82_assembled.jpg",
+ "scroll": True,
+ "blurb": "shield sunglasses where the temples are two barrett m82s. the hinges sit on "
+          "tilted axes that turn against each other, so the rifles stack and the pair "
+          "still folds flat.",
+ "stages": [
+   {"n": "01", "name": "the hinges",
+    "desc": "Two rifles cannot fold onto the same plane, so each hinge sits on an "
+            "<b>axis tilted 19&deg;, one each way</b>. The right temple drops as it closes "
+            "and the left rides over it, so the pair folds flat. The first version was "
+            "print-in-place, but sampling the as-printed gaps found <b>flakes down to "
+            "0.0 mm</b>, enough to weld a metal hinge shut. The current one prints as "
+            "separate parts with an <b>M2 screw as the hinge pin</b> and magnets that snap "
+            "the temples into the open stop.",
+    "imgs": [("m82_folded.jpg", "folded flat, right temple under, left over"),
+             ("m82_assembled.jpg", "open, worn position")]},
+   {"n": "02", "name": "blades + lens",
+    "desc": "The front of each temple takes either a <b>one-piece blade plate</b> or "
+            "<b>three fan blades on a pivot</b> that swing out and rest on a holding lip. "
+            "The lens is 1/16\" polycarbonate cut from a flat pattern, either cold-flexed "
+            "round or creased into <b>nine facets</b> to match the band.",
+    "imgs": [("m82_blades.jpg", "fan blades swung out")]},
+   {"n": "03", "name": "exploded",
+    "desc": "Frame, two hollow temples, plates or blades, lens, nose pads, magnets and "
+            "screws. Designed for <b>SLM AlSi10Mg</b> with drain holes so no powder gets "
+            "trapped in the hollow temples, plus a PLA+ print set. Not ordered in metal "
+            "yet. Every geometry change gets re-checked for clearance through the full "
+            "fold, both ways.",
+    "imgs": [("m82_exploded.jpg", "exploded view")]},
+ ]},
+
+{
+ "id": "rcflame", "show": "mechanical actuation and ignition, safe to run", "title": "rcflame", "tag": "remote controlled flame torrent",
+ "bg": "bg_flame.mp4", "hero": "flamethrower.jpg",
+ "blurb": "butane can in a plastic chassis, rack-driven feed and nichrome ignition, "
+          "all of it on RC.",
+ "stages": [
+   {"n": "01", "name": "ignition payload",
+    "desc": "The <b>rack and pinion drives the butane can forward into a slightly larger "
+            "nozzle</b>, and that is what fires it. Pushing the can into the nozzle opens "
+            "it and the fuel sprays out, so the rack is the trigger rather than an aiming "
+            "mechanism. Ignition is a <b>nichrome wire run off a 40A ESC</b>, sitting in "
+            "the spray path and glowing hot enough to light it. Feed runs on its own RC "
+            "channel so it cannot fire from a drive input.",
+    "imgs": [("flamethrower.jpg", "assembled: butane can, rack and pinion feed, nichrome igniter"),
+             ("rcflame.mp4", "live fire test, sound on")]},
+ ]},
+
 {
  "id": "zippolaser", "show": "power electronics debugged down to the headroom maths",
  "title": "zippolaser", "tag": "445nm laser in a zippo case",
@@ -162,6 +151,7 @@ PROJECTS = [
     "imgs": [("gif_zippo_light.gif", "lighting a cigarette"),
              ("gif_zippo_focus.gif", "beam through smoke at full focus")]},
  ]},
+
 {
  "id": "tail", "show": "designed, built and sold on commission", "title": "tail", "tag": "animatronic tail, designed and sold",
  "bg": "bg_tail.mp4", "hero": "cut_tail.png",
@@ -185,6 +175,7 @@ PROJECTS = [
             "joints and the taper until one servo sweep reads as a single continuous motion.",
     "imgs": [("gif_tail.gif", "assembled tail under servo drive")]},
  ]},
+
 {
  "id": "vapetaser", "show": "salvaged cells turned into a working high voltage build",
  "title": "vapetaser", "tag": "dead vape cells into a working taser",
@@ -199,22 +190,38 @@ PROJECTS = [
             "It arcs on demand, on power that was already paid for and thrown out.",
     "imgs": [("vapetaser.mp4", "arcing, sound on")]},
  ]},
+
 {
- "id": "rcflame", "show": "mechanical actuation and ignition, safe to run", "title": "rcflame", "tag": "remote controlled flame torrent",
- "bg": "bg_flame.mp4", "hero": "flamethrower.jpg",
- "blurb": "butane can in a plastic chassis, rack-driven feed and nichrome ignition, "
-          "all of it on RC.",
+ "id": "bike", "show": "closed loop balance control running on real hardware", "title": "bike", "tag": "electric motorbike + robotics",
+ "bg": "bg_bike.mp4", "hero": "gif_bikecover.gif",
+ "blurb": "gas pit bike stripped to the frame, rebuilt electric, then handed to a "
+          "controller that rides it with nobody on the seat.",
  "stages": [
-   {"n": "01", "name": "ignition payload",
-    "desc": "The <b>rack and pinion drives the butane can forward into a slightly larger "
-            "nozzle</b>, and that is what fires it. Pushing the can into the nozzle opens "
-            "it and the fuel sprays out, so the rack is the trigger rather than an aiming "
-            "mechanism. Ignition is a <b>nichrome wire run off a 40A ESC</b>, sitting in "
-            "the spray path and glowing hot enough to light it. Feed runs on its own RC "
-            "channel so it cannot fire from a drive input.",
-    "imgs": [("flamethrower.jpg", "assembled: butane can, rack and pinion feed, nichrome igniter"),
-             ("rcflame.mp4", "live fire test, sound on")]},
+   {"n": "01", "name": "electric conversion",
+    "desc": "Built the pack by hand. <b>Salvaged 18650 cells, capacity matched, nickel "
+            "strip spot welded</b> into a series-parallel block sized to the frame "
+            "cavity. Mid-drive motor onto the reworked mounts, chain to the stock rear "
+            "sprocket, ESC on the tray. <b>Tops out at 63 mph even with the controller "
+            "limited to 100A.</b> First real load test was a burnout against the wall.",
+    "imgs": [("gif_bikecover.gif", "finished conversion"),
+             ("liionbatteryreconstruction.jpg", "pack reconstruction, spot welded nickel strip"),
+             ("gif_burnout.gif", "first loaded pull, burnout test")]},
+   {"n": "02", "name": "robotics implementation",
+    "desc": "Arduino, IMU and steering servo on the bars so the bike balances itself. "
+            "The control law is <b>countersteer to a target roll angle, then correct back "
+            "to vertical on yaw error</b>, which is what a rider does without thinking. "
+            "The policy was pretrained in a MuJoCo model of the bike with PPO before "
+            "anything ran on hardware, and there is a failsafe cut on the throttle line.",
+    "imgs": [("bike_robotics.mp4", "self-balancing run in the garage, throttle tapped to kick it"),
+             ("gif_sim.gif", "MuJoCo sim, PPO training rollout")]},
+   {"n": "03", "name": "combustion teardown",
+    "desc": "Stock gas pit bike, running engine, exhaust and carb all still on it. "
+            "Everything after this came out of stripping it to the bare frame, pulling "
+            "the motor, fuel system and exhaust so the cavity could be measured for a "
+            "pack and the mounts reworked for a mid-drive.",
+    "imgs": [("bikebeforeconversion.jpg", "stock gas pit bike, before teardown")]},
  ]},
+
 {
  "id": "clusterleg", "show": "firmware reverse engineered, binary patched, reflashed", "title": "clusterleg", "tag": "vag tuning, flashing + custom firmware",
  "bg": "cl_deck-flash.png", "hero": "cl_deck-flash.png",
@@ -253,6 +260,7 @@ PROJECTS = [
     "imgs": [("cl_deck-flash.png", "resuming a flash at block 4"),
              ("cl_deck-disclaimer.png", "launch disclaimer and credits")]},
  ]},
+
 ]
 
 ATW = [

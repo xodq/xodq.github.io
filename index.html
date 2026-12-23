@@ -51,7 +51,7 @@ body{height:100vh;overflow:hidden}
    over the viewport turned them to mush. They sit centred at their own size
    instead, capped to the frame, which keeps them sharp and readable. */
 #bg .m{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:auto;height:auto;max-width:min(62vw,1100px);max-height:88vh;
+  width:auto;height:auto;max-width:min(72vw,1260px);max-height:90vh;
   object-fit:contain;opacity:0;transition:opacity .22s linear}
 #bg .m.on{opacity:1}
 #bg::after{content:'';position:absolute;inset:0;
@@ -211,9 +211,9 @@ footer{margin-top:18px;font-size:9px;color:#242424}
   transition:opacity .25s ease,transform .25s cubic-bezier(.16,1,.3,1)}
 #idle.on{opacity:1;transform:translateY(0)}
 #idle i{font-style:normal;display:block;font-size:8px;letter-spacing:2px;
-  text-transform:uppercase;color:var(--hot-lo);margin-bottom:2px}
-#idle b{font-weight:400;font-size:11.5px;color:#7e7e7e;letter-spacing:-.2px}
-#idle span{display:block;font-size:9.5px;color:var(--dimmer);line-height:1.45;margin-top:1px}
+  text-transform:uppercase;color:var(--hot);margin-bottom:2px}
+#idle b{font-weight:400;font-size:12px;color:#a8a8a8;letter-spacing:-.2px}
+#idle span{display:block;font-size:9.5px;color:var(--dim);line-height:1.45;margin-top:1px}
 </style>
 </head>
 <body>
@@ -228,13 +228,13 @@ footer{margin-top:18px;font-size:9px;color:#242424}
   <section class="left">
     <p class="lbl" style="margin:0 0 10px">projects</p>
     <div class="stack">
-      <a class="row" href="bike/" data-bg="bg_bike.mp4" data-i="01"
-         data-t="bike" data-show="closed loop balance control running on real hardware" data-reel="1" data-rank="6" data-dwell="2600" data-rate="2.0">
+      <a class="row" href="smgprototype/" data-bg="bg_smg.mp4" data-i="01"
+         data-t="smgprototype" data-show="steel cut, welded and machined from my own CAD" data-reel="1" data-rank="0" data-dwell="4700" data-rate="2.0">
         <div class="row-head"><span class="row-i">01</span>
-          <span class="row-t">bike</span>
-          <span class="row-g">electric motorbike + robotics</span></div>
+          <span class="row-t">smgprototype</span>
+          <span class="row-g">metal + polymer prototype fabrication</span></div>
         <div class="row-x"><div class="row-xi">
-          <span class="row-b">gas pit bike stripped to the frame, rebuilt electric, then handed to a controller that rides it with nobody on the seat.</span>
+          <span class="row-b">nonfunctional demonstration build. does not fire, barrel deliberately undersized, blank rounds at most. 4mm steel frame, aluminium slide, printed furniture. it exists to show the fabrication.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="m82/" data-bg="m82/assets/m82b-1600.mp4" data-i="02"
@@ -246,13 +246,13 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-b">shield sunglasses where the temples are two barrett m82s. the hinges sit on tilted axes that turn against each other, so the rifles stack and the pair still folds flat.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
-      <a class="row" href="smgprototype/" data-bg="bg_smg.mp4" data-i="03"
-         data-t="smgprototype" data-show="steel cut, welded and machined from my own CAD" data-reel="1" data-rank="0" data-dwell="4700" data-rate="2.0">
+      <a class="row" href="rcflame/" data-bg="bg_flame.mp4" data-i="03"
+         data-t="rcflame" data-show="mechanical actuation and ignition, safe to run" data-reel="1" data-rank="2" data-dwell="2700" data-rate="1.5">
         <div class="row-head"><span class="row-i">03</span>
-          <span class="row-t">smgprototype</span>
-          <span class="row-g">metal + polymer prototype fabrication</span></div>
+          <span class="row-t">rcflame</span>
+          <span class="row-g">remote controlled flame torrent</span></div>
         <div class="row-x"><div class="row-xi">
-          <span class="row-b">nonfunctional demonstration build. does not fire, barrel deliberately undersized, blank rounds at most. 4mm steel frame, aluminium slide, printed furniture. it exists to show the fabrication.</span>
+          <span class="row-b">butane can in a plastic chassis, rack-driven feed and nichrome ignition, all of it on RC.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="zippolaser/" data-bg="bg_zippo.mp4" data-i="04"
@@ -282,13 +282,13 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-b">built out of disposable vapes pulled from the bin. the cells people throw away still hold charge, so they drive the step up and the arc.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
-      <a class="row" href="rcflame/" data-bg="bg_flame.mp4" data-i="07"
-         data-t="rcflame" data-show="mechanical actuation and ignition, safe to run" data-reel="1" data-rank="2" data-dwell="2700" data-rate="1.5">
+      <a class="row" href="bike/" data-bg="bg_bike.mp4" data-i="07"
+         data-t="bike" data-show="closed loop balance control running on real hardware" data-reel="1" data-rank="6" data-dwell="2600" data-rate="2.0">
         <div class="row-head"><span class="row-i">07</span>
-          <span class="row-t">rcflame</span>
-          <span class="row-g">remote controlled flame torrent</span></div>
+          <span class="row-t">bike</span>
+          <span class="row-g">electric motorbike + robotics</span></div>
         <div class="row-x"><div class="row-xi">
-          <span class="row-b">butane can in a plastic chassis, rack-driven feed and nichrome ignition, all of it on RC.</span>
+          <span class="row-b">gas pit bike stripped to the frame, rebuilt electric, then handed to a controller that rides it with nobody on the seat.</span>
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="clusterleg/" data-bg="cl_deck-flash.png" data-i="08"

@@ -33,7 +33,7 @@ body{height:100vh;overflow:hidden}
    over the viewport turned them to mush. They sit centred at their own size
    instead, capped to the frame, which keeps them sharp and readable. */
 #bg .m{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:auto;height:auto;max-width:min(62vw,1100px);max-height:88vh;
+  width:auto;height:auto;max-width:min(72vw,1260px);max-height:90vh;
   object-fit:contain;opacity:0;transition:opacity .22s linear}
 #bg .m.on{opacity:1}
 #bg::after{content:'';position:absolute;inset:0;
@@ -193,9 +193,9 @@ footer{margin-top:18px;font-size:9px;color:#242424}
   transition:opacity .25s ease,transform .25s cubic-bezier(.16,1,.3,1)}
 #idle.on{opacity:1;transform:translateY(0)}
 #idle i{font-style:normal;display:block;font-size:8px;letter-spacing:2px;
-  text-transform:uppercase;color:var(--hot-lo);margin-bottom:2px}
-#idle b{font-weight:400;font-size:11.5px;color:#7e7e7e;letter-spacing:-.2px}
-#idle span{display:block;font-size:9.5px;color:var(--dimmer);line-height:1.45;margin-top:1px}
+  text-transform:uppercase;color:var(--hot);margin-bottom:2px}
+#idle b{font-weight:400;font-size:12px;color:#a8a8a8;letter-spacing:-.2px}
+#idle span{display:block;font-size:9.5px;color:var(--dim);line-height:1.45;margin-top:1px}
 """
 
 HOME_JS = """
