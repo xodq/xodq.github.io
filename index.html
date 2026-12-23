@@ -459,9 +459,13 @@ if(ROWS.length && !matchMedia('(prefers-reduced-motion: reduce)').matches)
 (function(){
   const R=document.getElementById('rot'); if(!R) return;
   R.querySelector('button').addEventListener('click',()=>R.classList.add('off'));
-  matchMedia('(orientation:landscape)').addEventListener('change',e=>{
-    if(e.matches) R.classList.remove('off');
-  });
+  /* once the phone is actually turned the dismissal has served its purpose, so
+     arm the gate again for the next time they come back upright. a media query
+     change event alone is not dependable here, so watch resize as well. */
+  const rearm=()=>{ if(innerWidth>innerHeight) R.classList.remove('off'); };
+  addEventListener('resize',rearm);
+  addEventListener('orientationchange',rearm);
+  matchMedia('(orientation:landscape)').addEventListener('change',rearm);
 })();
 /* folders: cycle their clips while open and on screen */
 document.querySelectorAll('.f').forEach(f=>{
