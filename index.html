@@ -150,26 +150,25 @@ h1 .s{color:var(--dimmer)}
 .note b{color:var(--hot);font-weight:400;letter-spacing:1.2px;font-size:8.5px}
 footer{margin-top:18px;font-size:9px;color:#242424}
 
-@media(max-width:980px) and (orientation:portrait){
-  body{height:auto;overflow:auto}
-  main{grid-template-columns:1fr;height:auto}
-  .gap{display:none}
-  .left{padding:22px 16px 0;border-right:0;background:none}
-  .stack{overflow:visible;padding-right:0}
-  .right{overflow:visible;padding:22px 16px 32px;border-left:0;background:none}
-  .row-x{max-height:220px;opacity:1}
-  .row-xi{padding-left:12px}
-  .lede{max-height:none;-webkit-mask-image:none;mask-image:none;color:var(--mute)}
-  .cap span{max-height:60px;opacity:1;margin-top:2px}
-  /* no pointer, so the reel runs itself: bigger frame, a touch brighter */
-  #bg .m{max-width:94vw;max-height:58vh}
-  #bg .m.on{opacity:.38}
-  #idle{display:none}
-}
+/* the gate owns the screen in portrait, so nothing behind it should move.
+   the stacked rules under it are the no-script fallback only. */
+.port body{height:100vh;overflow:hidden}
+.port main{grid-template-columns:1fr;height:auto}
+.port .gap{display:none}
+.port .left{padding:22px 16px 0;border-right:0;background:none}
+.port .stack{overflow:visible;padding-right:0}
+.port .right{overflow:visible;padding:22px 16px 32px;border-left:0;background:none}
+.port .row-x{max-height:220px;opacity:1}
+.port .row-xi{padding-left:12px}
+.port .lede{max-height:none;-webkit-mask-image:none;mask-image:none;color:var(--mute)}
+.port .cap span{max-height:60px;opacity:1;margin-top:2px}
+.port #bg .m{max-width:94vw;max-height:58vh}
+.port #bg .m.on{opacity:.38}
+.port #idle{display:none}
 
 /* a landscape phone is wide enough for the real three column layout, it is
    only short, so everything just gets tighter instead of stacking. */
-@media(orientation:landscape) and (max-height:560px){
+@media(max-height:560px){
   main{grid-template-columns:clamp(180px,29vw,250px) 1fr clamp(160px,25vw,230px)}
   .left{padding:13px 0 10px 13px}
   .right{padding:13px 11px 18px 11px}
@@ -188,22 +187,25 @@ footer{margin-top:18px;font-size:9px;color:#242424}
 
 /* portrait phones get told to turn, because the whole thing is built wide */
 #rot{display:none}
-@media(max-width:980px) and (orientation:portrait){
-  #rot{display:flex;position:fixed;inset:0;z-index:50;background:#070707;
-    align-items:center;justify-content:center;text-align:center;padding:30px}
-  #rot.off{display:none}
-  #rot .ph{display:block;width:46px;height:74px;margin:0 auto 26px;
-    border:2px solid var(--hot);border-radius:7px;
-    animation:turn 2.2s cubic-bezier(.65,0,.35,1) infinite}
-  #rot b{display:block;font-weight:400;font-size:13px;color:#d6d6d6;
-    letter-spacing:1.6px;text-transform:uppercase}
-  #rot i{display:block;font-style:normal;font-size:11px;color:var(--dim);
-    line-height:1.7;margin-top:10px;max-width:30ch}
-  #rot button{margin-top:26px;background:none;border:1px solid var(--line);
-    color:#3f3f3f;font:inherit;font-size:9.5px;letter-spacing:1.4px;
-    text-transform:uppercase;padding:7px 12px;cursor:pointer}
-  #rot button:hover{color:var(--hot);border-color:var(--hot-lo)}
-}
+.port #rot{display:flex;position:fixed;inset:0;z-index:50;background:#070707;
+  align-items:center;justify-content:center;text-align:center;padding:30px}
+#rot .ph{display:block;width:52px;height:84px;margin:0 auto 30px;
+  border:2px solid var(--hot);border-radius:8px;
+  animation:turn 2.2s cubic-bezier(.65,0,.35,1) infinite}
+#rot b{display:block;font-weight:400;font-size:14px;color:#d6d6d6;
+  letter-spacing:1.8px;text-transform:uppercase}
+#rot i{display:block;font-style:normal;font-size:11.5px;color:var(--dim);
+  line-height:1.7;margin-top:12px;max-width:30ch}
+/* the escape hatch has to be obvious: a few browsers report the wrong
+   orientation, or none at all, and those people are stuck without it. */
+#rot button{display:block;width:100%;max-width:280px;margin:34px auto 0;
+  background:rgba(95,143,76,.1);border:1px solid var(--hot-lo);
+  color:var(--hot-hi);font:inherit;font-size:12px;letter-spacing:1.6px;
+  text-transform:uppercase;padding:15px 18px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+#rot button:active{background:rgba(95,143,76,.22)}
+#rot small{display:block;font-size:9.5px;color:#3a3a3a;line-height:1.6;
+  margin-top:12px;max-width:32ch;margin-left:auto;margin-right:auto}
 @keyframes turn{0%,28%{transform:rotate(0)}
   62%,100%{transform:rotate(-90deg)}}
 
@@ -221,11 +223,28 @@ footer{margin-top:18px;font-size:9px;color:#242424}
 </style>
 </head>
 <body>
+<script>
+/* orientation straight from the viewport box. media queries and
+   screen.orientation both come back wrong, or missing, on enough mobile
+   browsers that the box is the only thing worth trusting. */
+(function(){
+  var d=document.documentElement;
+  function sync(){
+    var ok=false;
+    try{ ok=sessionStorage.getItem('xrot')==='1'; }catch(e){}
+    d.classList.toggle('port', !ok && innerWidth<=980 && innerHeight>innerWidth);
+  }
+  window.__xsync=sync; sync();
+  addEventListener('resize',sync);
+  addEventListener('orientationchange',function(){setTimeout(sync,120);});
+})();
+</script>
 <div id="rot"><div>
   <span class="ph"></span>
   <b>rotate to landscape</b>
   <i>this one is built wide. turn the phone and the whole reel opens up.</i>
-  <button>show it anyway</button>
+  <button>i already rotated</button>
+  <small>some browsers report the wrong orientation. tap that and it opens anyway.</small>
 </div></div>
 <div id="bg"></div>
 <main>
@@ -458,14 +477,10 @@ if(ROWS.length && !matchMedia('(prefers-reduced-motion: reduce)').matches)
 /* portrait gate: dismissible, and it clears itself once they turn the phone */
 (function(){
   const R=document.getElementById('rot'); if(!R) return;
-  R.querySelector('button').addEventListener('click',()=>R.classList.add('off'));
-  /* once the phone is actually turned the dismissal has served its purpose, so
-     arm the gate again for the next time they come back upright. a media query
-     change event alone is not dependable here, so watch resize as well. */
-  const rearm=()=>{ if(innerWidth>innerHeight) R.classList.remove('off'); };
-  addEventListener('resize',rearm);
-  addEventListener('orientationchange',rearm);
-  matchMedia('(orientation:landscape)').addEventListener('change',rearm);
+  R.querySelector('button').addEventListener('click',()=>{
+    try{ sessionStorage.setItem('xrot','1'); }catch(e){}
+    window.__xsync && window.__xsync();
+  });
 })();
 /* folders: cycle their clips while open and on screen */
 document.querySelectorAll('.f').forEach(f=>{
