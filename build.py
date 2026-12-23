@@ -34,7 +34,7 @@ body{height:100vh;overflow:hidden}
    instead, capped to the frame, which keeps them sharp and readable. */
 #bg .m{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   width:auto;height:auto;max-width:min(62vw,1100px);max-height:88vh;
-  object-fit:contain;opacity:0;transition:opacity .45s ease}
+  object-fit:contain;opacity:0;transition:opacity .22s linear}
 #bg .m.on{opacity:1}
 #bg::after{content:'';position:absolute;inset:0;
   background:radial-gradient(ellipse 62% 80% at 50% 50%,transparent 62%,#070707 100%)}
@@ -50,10 +50,10 @@ main{position:relative;z-index:1;height:100vh;display:grid;
 .stack{flex:0 0 auto;border-top:1px solid var(--line);padding-right:12px}
 .minor{padding-right:12px;margin-top:4px}
 .row{display:block;text-decoration:none;border-bottom:1px solid var(--line);
-  position:relative;overflow:hidden;transition:background .25s ease}
+  position:relative;overflow:hidden;transition:background .14s ease}
 .row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
   background:var(--hot);transform:scaleY(0);transform-origin:top;
-  transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  transition:transform .18s cubic-bezier(.16,1,.3,1)}
 .row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
 .row:hover,.row:focus-visible{background:#0c0e0b;outline:none}
 .row-head{display:block;padding:10px 12px}
@@ -64,7 +64,7 @@ main{position:relative;z-index:1;height:100vh;display:grid;
 .row-g{display:block;font-size:8.5px;color:var(--dimmer);letter-spacing:1px;
   text-transform:uppercase;margin-top:2px;padding-left:23px}
 .row:hover .row-g{color:var(--dim)}
-.row-x{max-height:0;opacity:0;transition:max-height .4s cubic-bezier(.16,1,.3,1),opacity .3s ease}
+.row-x{max-height:0;opacity:0;transition:max-height .24s cubic-bezier(.16,1,.3,1),opacity .16s ease}
 .row:hover .row-x,.row:focus-visible .row-x{max-height:220px;opacity:1}
 .row-xi{padding:0 12px 12px 35px;display:block}
 .row-b{display:block;font-size:10px;color:var(--mute);line-height:1.6}
@@ -83,7 +83,7 @@ h1 .s{color:var(--dimmer)}
 /* lede sits folded away until hovered, so the column stays low profile */
 .lede{margin-top:14px;font-size:11px;color:var(--dim);line-height:1.7;
   max-height:2.6em;overflow:hidden;cursor:default;
-  transition:max-height .45s cubic-bezier(.16,1,.3,1),color .3s ease;
+  transition:max-height .3s cubic-bezier(.16,1,.3,1),color .2s ease;
   -webkit-mask-image:linear-gradient(#000 55%,transparent);
   mask-image:linear-gradient(#000 55%,transparent)}
 .lede:hover{max-height:22em;color:var(--mute);-webkit-mask-image:none;mask-image:none}
@@ -132,7 +132,7 @@ h1 .s{color:var(--dimmer)}
 .note b{color:var(--hot);font-weight:400;letter-spacing:1.2px;font-size:8.5px}
 footer{margin-top:18px;font-size:9px;color:#242424}
 
-@media(max-width:980px){
+@media(max-width:980px) and (orientation:portrait){
   body{height:auto;overflow:auto}
   main{grid-template-columns:1fr;height:auto}
   .gap{display:none}
@@ -149,12 +149,48 @@ footer{margin-top:18px;font-size:9px;color:#242424}
   #idle{display:none}
 }
 
+/* a landscape phone is wide enough for the real three column layout, it is
+   only short, so everything just gets tighter instead of stacking. */
+@media(orientation:landscape) and (max-height:560px){
+  main{grid-template-columns:clamp(180px,29vw,250px) 1fr clamp(160px,25vw,230px)}
+  .left{padding:13px 0 10px 13px}
+  .right{padding:13px 11px 18px 11px}
+  .row-head{padding:6px 10px}
+  .row-t{font-size:12px}
+  .row-g{font-size:8px}
+  .lbl{margin:12px 0 5px}
+  .note{display:none}
+  #bg .m{max-width:min(58vw,900px);max-height:92vh}
+  #idle{min-height:38px;padding-top:7px}
+}
+
+/* portrait phones get told to turn, because the whole thing is built wide */
+#rot{display:none}
+@media(max-width:980px) and (orientation:portrait){
+  #rot{display:flex;position:fixed;inset:0;z-index:50;background:#070707;
+    align-items:center;justify-content:center;text-align:center;padding:30px}
+  #rot.off{display:none}
+  #rot .ph{display:block;width:46px;height:74px;margin:0 auto 26px;
+    border:2px solid var(--hot);border-radius:7px;
+    animation:turn 2.2s cubic-bezier(.65,0,.35,1) infinite}
+  #rot b{display:block;font-weight:400;font-size:13px;color:#d6d6d6;
+    letter-spacing:1.6px;text-transform:uppercase}
+  #rot i{display:block;font-style:normal;font-size:11px;color:var(--dim);
+    line-height:1.7;margin-top:10px;max-width:30ch}
+  #rot button{margin-top:26px;background:none;border:1px solid var(--line);
+    color:#3f3f3f;font:inherit;font-size:9.5px;letter-spacing:1.4px;
+    text-transform:uppercase;padding:7px 12px;cursor:pointer}
+  #rot button:hover{color:var(--hot);border-color:var(--hot-lo)}
+}
+@keyframes turn{0%,28%{transform:rotate(0)}
+  62%,100%{transform:rotate(-90deg)}}
+
 /* idle showcase caption, sits in the gutter under the stack so it never
    covers a row. reserves its height so the stack does not jump. */
 #idle{flex:0 0 auto;min-height:50px;padding:11px 12px 0;pointer-events:none;
   border-top:1px solid var(--line);margin-top:10px;margin-right:12px;
   opacity:0;transform:translateY(6px);
-  transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+  transition:opacity .25s ease,transform .25s cubic-bezier(.16,1,.3,1)}
 #idle.on{opacity:1;transform:translateY(0)}
 #idle i{font-style:normal;display:block;font-size:8px;letter-spacing:2px;
   text-transform:uppercase;color:var(--hot-lo);margin-bottom:2px}
@@ -167,7 +203,7 @@ const BG=document.getElementById('bg');
 const cache={};
 /* Only the visible clip is allowed to decode. Leaving the others playing
    behind opacity 0 pinned the CPU and made every hover stutter. */
-function bgShow(src){
+function bgShow(src,rate){
   for(const k in cache){
     const el=cache[k];
     if(k===src) continue;
@@ -187,7 +223,11 @@ function bgShow(src){
     el.className='m'; cache[src]=el; BG.appendChild(el);
   }
   el.classList.add('on');
-  if(el.play) el.play().catch(()=>{});
+  if(el.play){
+    el.playbackRate=rate||1;
+    try{ el.currentTime=0; }catch(e){}
+    el.play().catch(()=>{});
+  }
 }
 /* Warm the clips up one at a time while the page is idle, so the first
    hover is not also a cold download. */
@@ -220,20 +260,19 @@ const ALL=[...document.querySelectorAll('.row')];
 const ROWS=ALL.filter(r=>r.dataset.reel==='1')
   .sort((a,b)=>(+a.dataset.rank)-(+b.dataset.rank));
 let idleAt=-1, idleT=null, resumeT=null, idling=false;
-const MOB=matchMedia('(max-width:980px)').matches;
 function idleStep(){
   idling=true;
   idleAt=(idleAt+1)%ROWS.length;
   const r=ROWS[idleAt];
-  bgShow(r.dataset.bg);
+  bgShow(r.dataset.bg,+r.dataset.rate);
   IDLE.classList.remove('on');
   setTimeout(()=>{
     if(!idling) return;
     IDLE.innerHTML='<i>'+r.dataset.t.toUpperCase()+
       '</i><b>'+r.dataset.show+'</b>';
     IDLE.classList.add('on');
-  },500);
-  idleT=setTimeout(idleStep,MOB?3400:7000);
+  },170);
+  idleT=setTimeout(idleStep,+r.dataset.dwell||2600);
 }
 function idleStop(){
   idling=false; clearTimeout(idleT); clearTimeout(resumeT);
@@ -245,18 +284,26 @@ function idleLater(ms){
 }
 ALL.forEach(r=>{
   const s=r.dataset.bg;
-  const over=()=>{ idleStop(); bgShow(s); };
-  const out=()=>{ bgShow(null); idleLater(2500); };
+  const over=()=>{ idleStop(); bgShow(s,+r.dataset.rate); };
+  const out=()=>{ bgShow(null); idleLater(900); };
   r.addEventListener('mouseenter',over);
   r.addEventListener('focus',over);
   r.addEventListener('mouseleave',out);
   r.addEventListener('blur',out);
 });
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden) idleStop(); else idleLater(600);
+  if(document.hidden) idleStop(); else idleLater(200);
 });
 if(ROWS.length && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-  idleLater(MOB?700:1600);
+  idleLater(120);
+/* portrait gate: dismissible, and it clears itself once they turn the phone */
+(function(){
+  const R=document.getElementById('rot'); if(!R) return;
+  R.querySelector('button').addEventListener('click',()=>R.classList.add('off'));
+  matchMedia('(orientation:landscape)').addEventListener('change',e=>{
+    if(e.matches) R.classList.remove('off');
+  });
+})();
 /* folders: cycle their clips while open and on screen */
 document.querySelectorAll('.f').forEach(f=>{
   const img=f.querySelector('.f-med img'); if(!img) return;
@@ -296,6 +343,8 @@ def build_home():
     for i, p in enumerate(data.PROJECTS, 1):
         reel = ((' data-reel="1" data-rank="%d"' % reel_rank[p['id']])
                 if p['id'] in reel_rank else '')
+        dwell, rate = getattr(data, 'REEL_TIMING', {}).get(p['id'], (2600, 1))
+        reel += ' data-dwell="%d" data-rate="%s"' % (dwell, rate)
         rows.append(
 f"""      <a class="row" href="{p['id']}/" data-bg="{p['bg']}" data-i="{i:02d}"
          data-t="{p['title']}" data-show="{p.get('show','')}"{reel}>
@@ -333,6 +382,12 @@ f"""      <details class="f" data-set='{js}'>
     html = head("xoddx", desc, data.SITE + "/") + f"""<style>{HOME_CSS}</style>
 </head>
 <body>
+<div id="rot"><div>
+  <span class="ph"></span>
+  <b>rotate to landscape</b>
+  <i>this one is built wide. turn the phone and the whole reel opens up.</i>
+  <button>show it anyway</button>
+</div></div>
 <div id="bg"></div>
 <main>
   <section class="left">

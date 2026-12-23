@@ -52,7 +52,7 @@ body{height:100vh;overflow:hidden}
    instead, capped to the frame, which keeps them sharp and readable. */
 #bg .m{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   width:auto;height:auto;max-width:min(62vw,1100px);max-height:88vh;
-  object-fit:contain;opacity:0;transition:opacity .45s ease}
+  object-fit:contain;opacity:0;transition:opacity .22s linear}
 #bg .m.on{opacity:1}
 #bg::after{content:'';position:absolute;inset:0;
   background:radial-gradient(ellipse 62% 80% at 50% 50%,transparent 62%,#070707 100%)}
@@ -68,10 +68,10 @@ main{position:relative;z-index:1;height:100vh;display:grid;
 .stack{flex:0 0 auto;border-top:1px solid var(--line);padding-right:12px}
 .minor{padding-right:12px;margin-top:4px}
 .row{display:block;text-decoration:none;border-bottom:1px solid var(--line);
-  position:relative;overflow:hidden;transition:background .25s ease}
+  position:relative;overflow:hidden;transition:background .14s ease}
 .row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
   background:var(--hot);transform:scaleY(0);transform-origin:top;
-  transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  transition:transform .18s cubic-bezier(.16,1,.3,1)}
 .row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
 .row:hover,.row:focus-visible{background:#0c0e0b;outline:none}
 .row-head{display:block;padding:10px 12px}
@@ -82,7 +82,7 @@ main{position:relative;z-index:1;height:100vh;display:grid;
 .row-g{display:block;font-size:8.5px;color:var(--dimmer);letter-spacing:1px;
   text-transform:uppercase;margin-top:2px;padding-left:23px}
 .row:hover .row-g{color:var(--dim)}
-.row-x{max-height:0;opacity:0;transition:max-height .4s cubic-bezier(.16,1,.3,1),opacity .3s ease}
+.row-x{max-height:0;opacity:0;transition:max-height .24s cubic-bezier(.16,1,.3,1),opacity .16s ease}
 .row:hover .row-x,.row:focus-visible .row-x{max-height:220px;opacity:1}
 .row-xi{padding:0 12px 12px 35px;display:block}
 .row-b{display:block;font-size:10px;color:var(--mute);line-height:1.6}
@@ -101,7 +101,7 @@ h1 .s{color:var(--dimmer)}
 /* lede sits folded away until hovered, so the column stays low profile */
 .lede{margin-top:14px;font-size:11px;color:var(--dim);line-height:1.7;
   max-height:2.6em;overflow:hidden;cursor:default;
-  transition:max-height .45s cubic-bezier(.16,1,.3,1),color .3s ease;
+  transition:max-height .3s cubic-bezier(.16,1,.3,1),color .2s ease;
   -webkit-mask-image:linear-gradient(#000 55%,transparent);
   mask-image:linear-gradient(#000 55%,transparent)}
 .lede:hover{max-height:22em;color:var(--mute);-webkit-mask-image:none;mask-image:none}
@@ -150,7 +150,7 @@ h1 .s{color:var(--dimmer)}
 .note b{color:var(--hot);font-weight:400;letter-spacing:1.2px;font-size:8.5px}
 footer{margin-top:18px;font-size:9px;color:#242424}
 
-@media(max-width:980px){
+@media(max-width:980px) and (orientation:portrait){
   body{height:auto;overflow:auto}
   main{grid-template-columns:1fr;height:auto}
   .gap{display:none}
@@ -167,12 +167,48 @@ footer{margin-top:18px;font-size:9px;color:#242424}
   #idle{display:none}
 }
 
+/* a landscape phone is wide enough for the real three column layout, it is
+   only short, so everything just gets tighter instead of stacking. */
+@media(orientation:landscape) and (max-height:560px){
+  main{grid-template-columns:clamp(180px,29vw,250px) 1fr clamp(160px,25vw,230px)}
+  .left{padding:13px 0 10px 13px}
+  .right{padding:13px 11px 18px 11px}
+  .row-head{padding:6px 10px}
+  .row-t{font-size:12px}
+  .row-g{font-size:8px}
+  .lbl{margin:12px 0 5px}
+  .note{display:none}
+  #bg .m{max-width:min(58vw,900px);max-height:92vh}
+  #idle{min-height:38px;padding-top:7px}
+}
+
+/* portrait phones get told to turn, because the whole thing is built wide */
+#rot{display:none}
+@media(max-width:980px) and (orientation:portrait){
+  #rot{display:flex;position:fixed;inset:0;z-index:50;background:#070707;
+    align-items:center;justify-content:center;text-align:center;padding:30px}
+  #rot.off{display:none}
+  #rot .ph{display:block;width:46px;height:74px;margin:0 auto 26px;
+    border:2px solid var(--hot);border-radius:7px;
+    animation:turn 2.2s cubic-bezier(.65,0,.35,1) infinite}
+  #rot b{display:block;font-weight:400;font-size:13px;color:#d6d6d6;
+    letter-spacing:1.6px;text-transform:uppercase}
+  #rot i{display:block;font-style:normal;font-size:11px;color:var(--dim);
+    line-height:1.7;margin-top:10px;max-width:30ch}
+  #rot button{margin-top:26px;background:none;border:1px solid var(--line);
+    color:#3f3f3f;font:inherit;font-size:9.5px;letter-spacing:1.4px;
+    text-transform:uppercase;padding:7px 12px;cursor:pointer}
+  #rot button:hover{color:var(--hot);border-color:var(--hot-lo)}
+}
+@keyframes turn{0%,28%{transform:rotate(0)}
+  62%,100%{transform:rotate(-90deg)}}
+
 /* idle showcase caption, sits in the gutter under the stack so it never
    covers a row. reserves its height so the stack does not jump. */
 #idle{flex:0 0 auto;min-height:50px;padding:11px 12px 0;pointer-events:none;
   border-top:1px solid var(--line);margin-top:10px;margin-right:12px;
   opacity:0;transform:translateY(6px);
-  transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+  transition:opacity .25s ease,transform .25s cubic-bezier(.16,1,.3,1)}
 #idle.on{opacity:1;transform:translateY(0)}
 #idle i{font-style:normal;display:block;font-size:8px;letter-spacing:2px;
   text-transform:uppercase;color:var(--hot-lo);margin-bottom:2px}
@@ -181,13 +217,19 @@ footer{margin-top:18px;font-size:9px;color:#242424}
 </style>
 </head>
 <body>
+<div id="rot"><div>
+  <span class="ph"></span>
+  <b>rotate to landscape</b>
+  <i>this one is built wide. turn the phone and the whole reel opens up.</i>
+  <button>show it anyway</button>
+</div></div>
 <div id="bg"></div>
 <main>
   <section class="left">
     <p class="lbl" style="margin:0 0 10px">projects</p>
     <div class="stack">
       <a class="row" href="bike/" data-bg="bg_bike.mp4" data-i="01"
-         data-t="bike" data-show="closed loop balance control running on real hardware" data-reel="1" data-rank="3">
+         data-t="bike" data-show="closed loop balance control running on real hardware" data-reel="1" data-rank="6" data-dwell="2600" data-rate="2.0">
         <div class="row-head"><span class="row-i">01</span>
           <span class="row-t">bike</span>
           <span class="row-g">electric motorbike + robotics</span></div>
@@ -196,7 +238,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="m82/" data-bg="m82/assets/m82b-1600.mp4" data-i="02"
-         data-t="m82" data-show="mechanism design, hinges that should not fold flat but do" data-reel="1" data-rank="0">
+         data-t="m82" data-show="mechanism design, hinges that should not fold flat but do" data-reel="1" data-rank="1" data-dwell="3100" data-rate="4.0">
         <div class="row-head"><span class="row-i">02</span>
           <span class="row-t">m82</span>
           <span class="row-g">shield sunglasses, contra-rotating hinges</span></div>
@@ -205,7 +247,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="smgprototype/" data-bg="bg_smg.mp4" data-i="03"
-         data-t="smgprototype" data-show="steel cut, welded and machined from my own CAD" data-reel="1" data-rank="5">
+         data-t="smgprototype" data-show="steel cut, welded and machined from my own CAD" data-reel="1" data-rank="0" data-dwell="4700" data-rate="2.0">
         <div class="row-head"><span class="row-i">03</span>
           <span class="row-t">smgprototype</span>
           <span class="row-g">metal + polymer prototype fabrication</span></div>
@@ -214,7 +256,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="zippolaser/" data-bg="bg_zippo.mp4" data-i="04"
-         data-t="zippolaser" data-show="power electronics debugged down to the headroom maths" data-reel="1" data-rank="1">
+         data-t="zippolaser" data-show="power electronics debugged down to the headroom maths" data-reel="1" data-rank="3" data-dwell="2500" data-rate="1.0">
         <div class="row-head"><span class="row-i">04</span>
           <span class="row-t">zippolaser</span>
           <span class="row-g">445nm laser in a zippo case</span></div>
@@ -223,7 +265,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="tail/" data-bg="bg_tail.mp4" data-i="05"
-         data-t="tail" data-show="designed, built and sold on commission">
+         data-t="tail" data-show="designed, built and sold on commission" data-reel="1" data-rank="4" data-dwell="2800" data-rate="2.7">
         <div class="row-head"><span class="row-i">05</span>
           <span class="row-t">tail</span>
           <span class="row-g">animatronic tail, designed and sold</span></div>
@@ -232,7 +274,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="vapetaser/" data-bg="bg_vapetaser.mp4" data-i="06"
-         data-t="vapetaser" data-show="salvaged cells turned into a working high voltage build" data-reel="1" data-rank="4">
+         data-t="vapetaser" data-show="salvaged cells turned into a working high voltage build" data-reel="1" data-rank="5" data-dwell="2400" data-rate="2.5">
         <div class="row-head"><span class="row-i">06</span>
           <span class="row-t">vapetaser</span>
           <span class="row-g">dead vape cells into a working taser</span></div>
@@ -241,7 +283,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="rcflame/" data-bg="bg_flame.mp4" data-i="07"
-         data-t="rcflame" data-show="mechanical actuation and ignition, safe to run" data-reel="1" data-rank="2">
+         data-t="rcflame" data-show="mechanical actuation and ignition, safe to run" data-reel="1" data-rank="2" data-dwell="2700" data-rate="1.5">
         <div class="row-head"><span class="row-i">07</span>
           <span class="row-t">rcflame</span>
           <span class="row-g">remote controlled flame torrent</span></div>
@@ -250,7 +292,7 @@ footer{margin-top:18px;font-size:9px;color:#242424}
           <span class="row-o">open &rarr;</span></div></div>
       </a>
       <a class="row" href="clusterleg/" data-bg="cl_deck-flash.png" data-i="08"
-         data-t="clusterleg" data-show="firmware reverse engineered, binary patched, reflashed">
+         data-t="clusterleg" data-show="firmware reverse engineered, binary patched, reflashed" data-dwell="2600" data-rate="1">
         <div class="row-head"><span class="row-i">08</span>
           <span class="row-t">clusterleg</span>
           <span class="row-g">vag tuning, flashing + custom firmware</span></div>
@@ -316,7 +358,7 @@ const BG=document.getElementById('bg');
 const cache={};
 /* Only the visible clip is allowed to decode. Leaving the others playing
    behind opacity 0 pinned the CPU and made every hover stutter. */
-function bgShow(src){
+function bgShow(src,rate){
   for(const k in cache){
     const el=cache[k];
     if(k===src) continue;
@@ -336,7 +378,11 @@ function bgShow(src){
     el.className='m'; cache[src]=el; BG.appendChild(el);
   }
   el.classList.add('on');
-  if(el.play) el.play().catch(()=>{});
+  if(el.play){
+    el.playbackRate=rate||1;
+    try{ el.currentTime=0; }catch(e){}
+    el.play().catch(()=>{});
+  }
 }
 /* Warm the clips up one at a time while the page is idle, so the first
    hover is not also a cold download. */
@@ -369,20 +415,19 @@ const ALL=[...document.querySelectorAll('.row')];
 const ROWS=ALL.filter(r=>r.dataset.reel==='1')
   .sort((a,b)=>(+a.dataset.rank)-(+b.dataset.rank));
 let idleAt=-1, idleT=null, resumeT=null, idling=false;
-const MOB=matchMedia('(max-width:980px)').matches;
 function idleStep(){
   idling=true;
   idleAt=(idleAt+1)%ROWS.length;
   const r=ROWS[idleAt];
-  bgShow(r.dataset.bg);
+  bgShow(r.dataset.bg,+r.dataset.rate);
   IDLE.classList.remove('on');
   setTimeout(()=>{
     if(!idling) return;
     IDLE.innerHTML='<i>'+r.dataset.t.toUpperCase()+
       '</i><b>'+r.dataset.show+'</b>';
     IDLE.classList.add('on');
-  },500);
-  idleT=setTimeout(idleStep,MOB?3400:7000);
+  },170);
+  idleT=setTimeout(idleStep,+r.dataset.dwell||2600);
 }
 function idleStop(){
   idling=false; clearTimeout(idleT); clearTimeout(resumeT);
@@ -394,18 +439,26 @@ function idleLater(ms){
 }
 ALL.forEach(r=>{
   const s=r.dataset.bg;
-  const over=()=>{ idleStop(); bgShow(s); };
-  const out=()=>{ bgShow(null); idleLater(2500); };
+  const over=()=>{ idleStop(); bgShow(s,+r.dataset.rate); };
+  const out=()=>{ bgShow(null); idleLater(900); };
   r.addEventListener('mouseenter',over);
   r.addEventListener('focus',over);
   r.addEventListener('mouseleave',out);
   r.addEventListener('blur',out);
 });
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden) idleStop(); else idleLater(600);
+  if(document.hidden) idleStop(); else idleLater(200);
 });
 if(ROWS.length && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-  idleLater(MOB?700:1600);
+  idleLater(120);
+/* portrait gate: dismissible, and it clears itself once they turn the phone */
+(function(){
+  const R=document.getElementById('rot'); if(!R) return;
+  R.querySelector('button').addEventListener('click',()=>R.classList.add('off'));
+  matchMedia('(orientation:landscape)').addEventListener('change',e=>{
+    if(e.matches) R.classList.remove('off');
+  });
+})();
 /* folders: cycle their clips while open and on screen */
 document.querySelectorAll('.f').forEach(f=>{
   const img=f.querySelector('.f-med img'); if(!img) return;

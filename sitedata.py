@@ -19,7 +19,20 @@ EDU = "pre-engineering associate's at BCTC, in progress."
 # Which projects the idle background drifts through, in this order. Only the
 # ones whose footage actually looks good full size: no static screenshots and
 # nothing soft. Hover still works on every row regardless.
-IDLE_REEL = ["m82", "zippolaser", "rcflame", "bike", "vapetaser", "smgprototype"]
+IDLE_REEL = ["smgprototype", "m82", "rcflame", "zippolaser", "tail", "vapetaser", "bike"]
+
+# per project: how long it holds the screen (ms) and how fast its clip runs.
+# the rate is set so one full pass of the motion fits inside the dwell, which
+# is why the long m82 fold and the slow tail sweep get pushed hard.
+REEL_TIMING = {
+    "smgprototype": (4700, 2.0),
+    "m82":          (3100, 4.0),
+    "rcflame":      (2700, 1.5),
+    "zippolaser":   (2500, 1.0),
+    "tail":         (2800, 2.7),
+    "vapetaser":    (2400, 2.5),
+    "bike":         (2600, 2.0),
+}
 
 PROJECTS = [
 {
